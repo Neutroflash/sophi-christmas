@@ -501,9 +501,10 @@ function medir() {
       luces.push({ x, y: y + (Math.random() - 0.5) * paso * 0.5, r: tam * (0.75 + Math.random() * 0.5), f: Math.random() * 6.28,
         v: 0.0011 + Math.random() * 0.001, a: 0.5 + p * 0.5, s: Math.random() < 0.16 ? 1 : 0 });
   }
-  copos = Array.from({ length: Math.min(110, W / 8) }, () => {
+  const chica = W < 600; // en el celular, menos copos y más finos, para que no parezcan puntos sobre el texto
+  copos = Array.from({ length: Math.min(110, W / (chica ? 13 : 8)) }, () => {
     const z = Math.random(); // profundidad: los cercanos son más grandes y rápidos
-    return { x: Math.random() * W, y: Math.random() * H, r: 0.7 + z * 2.6, v: 0.25 + z * 0.9, f: Math.random() * 6.28, a: 0.35 + z * 0.55 };
+    return { x: Math.random() * W, y: Math.random() * H, r: (0.6 + z * 2.2) * (chica ? 0.6 : 1), v: 0.25 + z * 0.9, f: Math.random() * 6.28, a: 0.22 + z * 0.4 };
   });
 }
 addEventListener("resize", medir); medir();
