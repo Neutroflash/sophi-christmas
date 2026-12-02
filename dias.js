@@ -25,6 +25,7 @@ const CANCIONES = {
 // Cualquier día puede llevar fondo: "fotos/archivo" para usar una foto como fondo de la tarjeta.
 // Las fotos horizontales se recortan a un cuadrado para llenar la tarjeta; foco: "60% 50%" dice qué parte queda
 // a la vista (0% = borde izquierdo, 100% = borde derecho). Con completa: true la foto se muestra entera, sin recorte.
+// Con llenar: true una foto muy angosta llena el marco (se recorta arriba y abajo; foco: "50% 45%" elige la altura).
 // Con holoSuave: true el holograma de esa tarjeta es más suave (para fotos de ustedes).
 // Con fondoArriba: true la imagen se ve entera en la parte de arriba (útil para imágenes cuadradas, como portadas).
 // Tipos: "mensaje" | "foto" (con foto: o video:) | "cancion" | "cupon" | "carta" (con parrafos: [...])
@@ -33,7 +34,7 @@ const DIAS = [
   /* 2 */ { tipo: "foto", foto: "fotos/foto1.webp", foco: "60% 50%", texto: "Una de nuestras primeras salidas." },
   /* 3 */ { tipo: "cancion", fondo: "fotos/fondo3.webp", fondoArriba: true, cancion: "likecrazy", texto: "Esta canción fue de las primeras con las que entré a tu mundo. Desde ahí me siento like crazy." },
   /* 4 */ { tipo: "mensaje", fondo: "fotos/fondo4.webp", holoSuave: true, titulo: "Razón #1", texto: "Desde que te conocí nunca puedo dejar de pensar en ti. Alegras todas mis mañanas y mis días." },
-  /* 5 */ { tipo: "foto", foto: "fotos/foto2.webp", texto: "Nuestro primer concierto, y el Chimmy que hizo de mí para que te acompañara cuando me quedé afuera." },
+  /* 5 */ { tipo: "foto", foto: "fotos/foto2.webp", llenar: true, foco: "50% 55%", texto: "Nuestro primer concierto, y el Chimmy que hizo de mí para que te acompañara cuando me quedé afuera." },
   /* 6 */ { tipo: "cupon", titulo: "Un postre en 7 Sopas", texto: "El que tú elijas." },
   /* 7 */ { tipo: "mensaje", titulo: "Razón #2", texto: "Siempre me motivas en mis peores momentos, me levantas el ánimo cuando me siento mal y me das el amor que necesito siempre." },
   /* 8 */ { tipo: "cancion", cancion: "houseofcards", texto: "Esta canción me recuerda a cuando estamos solos…" },
