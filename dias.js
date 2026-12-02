@@ -49,7 +49,7 @@ const DIAS = [
   /* 14 */ { tipo: "foto", foto: "fotos/foto5.webp", foco: "55% 50%", texto: "Intento de hacer los memes de Instagram. Me haces feliz siempre." },
   /* 15 */ { tipo: "cupon", fondo: "fotos/fondo15.jpg", fondoPos: "50% 100%", textoArriba: true, titulo: "Un picnic en el campo", texto: "Solos tú y yo." },
   /* 16 */ { tipo: "foto", foto: "fotos/foto6.webp", foco: "60% 50%", texto: "Nunca olvidaré este día: llegamos cansados del Parque de las Aguas." },
-  /* 17 */ { tipo: "foto", video: "fotos/video1.mp4", texto: "Dale play ▶" },
+  /* 17 */ { tipo: "foto", fondo: "fotos/fondo17.webp", video: "fotos/video1.mp4", texto: "Dale play ▶" },
   /* 18 */ { tipo: "cancion", cancion: "bodytobody", texto: "Esta canción me hizo llorar pensando en ti mientras la escuchaba afuera del concierto T-T" },
   /* 19 */ { tipo: "cupon", titulo: "Un pollo a la brasa", texto: "Invitado por mí." },
   /* 20 */ { tipo: "foto", foto: "fotos/foto7.webp", texto: "Jugando juntos y, obviamente, ganando." },
