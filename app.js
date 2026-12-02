@@ -205,8 +205,9 @@ function cuerpo(d) {
 const tarjeta = $("#tarjeta");
 function abrir(n, primera) {
   const d = DIAS[n - 1], tipo = tipoDe(d);
-  tarjeta.className = "tarjeta t-" + tipo + (d.fondo ? " con-fondo" : "");
-  tarjeta.style.backgroundImage = d.fondo ? `linear-gradient(180deg,#0b062040 0%,#0b062026 40%,#0b0620f2 80%),url('${d.fondo}')` : "";
+  tarjeta.className = "tarjeta t-" + tipo + (d.fondo ? " con-fondo" : "") + (d.fondoArriba ? " fondo-arriba" : "");
+  tarjeta.style.backgroundImage = !d.fondo ? ""
+    : `linear-gradient(180deg,${d.fondoArriba ? "#0b062099 0%,#0b062000 16%,#0b062000 44%,#0b0620 66%" : "#0b062040 0%,#0b062026 40%,#0b0620f2 80%"}),url('${d.fondo}')`;
   const fin = tipo === "carta" && CANCIONES[CONFIG.cancionFinal];
   $("#contenido").innerHTML =
     `<div class="c-top"><span>DÍA ${dos(n)}</span><i data-lucide="${ICONO[tipo]}"></i></div>${cuerpo(d)}` +
