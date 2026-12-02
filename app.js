@@ -183,8 +183,12 @@ cuenta();
 // ---------- tarjeta ----------
 function cuerpo(d) {
   const credito = d.credito ? `<p class="credito">${d.credito}</p>` : "";
+  // video con foto de fondo: primero se ve la foto a tarjeta completa con un botón; al tocarlo aparece el video
+  if (d.video && d.fondo && !d.viendo)
+    return `<div class="c-centro"><p class="leyenda">${d.texto || ""}</p>
+      <button class="play ver-video"><i data-lucide="play"></i> Ver video</button></div>`;
   if (d.video)
-    return `<div class="c-img"><video src="${d.video}" ${d.fondo ? `poster="${d.fondo}"` : ""} controls playsinline loop preload="metadata" style="object-position:${d.foco || "50% 50%"}"></video></div>
+    return `<div class="c-img"><video src="${d.video}" ${d.viendo ? "autoplay" : ""} controls playsinline loop preload="metadata" style="object-position:${d.foco || "50% 50%"}"></video></div>
       <p class="leyenda">${d.texto || ""}</p>${credito}`;
   if (d.tipo === "foto")
     return `<div class="c-img${d.llenar ? " llena" : ""}" style="--img:url('${d.foto}')"><img src="${d.foto}" alt="" draggable="false" style="object-position:${d.foco || "50% 50%"}" ${d.completa ? "" : `onload="fotoLista(this)"`}
@@ -211,8 +215,11 @@ function fotoLista(img) {
   else if (r > 0.68) img.parentNode.classList.add("llena");
 }
 const tarjeta = $("#tarjeta");
-function abrir(n, primera) {
-  const d = DIAS[n - 1], tipo = tipoDe(d);
+let diaAbierto = 0;
+function abrir(n, primera, viendo) {
+  const d = { ...DIAS[n - 1], viendo }, tipo = tipoDe(d);
+  if (viendo) d.fondo = null; // al reproducir, la tarjeta vuelve a su fondo normal para no repetir la foto
+  diaAbierto = n;
   tarjeta.className = "tarjeta t-" + tipo + (d.fondo ? " con-fondo" : "") + (d.fondoArriba ? " fondo-arriba" : "") + (d.holoSuave ? " holo-suave" : "") + (d.textoArriba ? " texto-arriba" : "") + (d.textoChico ? " texto-chico" : "");
   tarjeta.style.backgroundImage = !d.fondo ? ""
     : `linear-gradient(180deg,${d.textoArriba ? "#0b0620f2 0%,#0b0620d9 28%,#0b062026 52%,#0b062026 84%,#0b0620b3 100%" : d.fondoEscala ? "#0b062000 0%,#0b062000 54%,#0b0620 63%" : d.fondoArriba ? "#0b062099 0%,#0b062000 16%,#0b062000 44%,#0b0620 66%" : "#0b0620a6 0%,#0b062026 20%,#0b062026 40%,#0b0620f2 80%"}),url('${d.fondo}')`;
@@ -232,7 +239,7 @@ function abrir(n, primera) {
     const lado = Math.max(90, Math.min(tarjeta.clientWidth * parseFloat(d.fondoEscala) / 100, tope));
     tarjeta.style.backgroundSize = `100% 100%, ${lado}px auto`;
   }
-  if (window.gsap) {
+  if (window.gsap && !viendo) {
     gsap.fromTo("#modal", { opacity: 0 }, { opacity: 1, duration: 0.3 });
     gsap.fromTo("#marco", { rotationY: -160, scale: 0.45, opacity: 0 },
       { rotationY: 0, scale: 1, opacity: 1, duration: 0.95, ease: "back.out(1.3)" });
@@ -248,6 +255,12 @@ $("#cerrar").onclick = cerrar;
 $("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") cerrar(); });
 addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
 $("#contenido").addEventListener("click", (e) => {
+  if (e.target.closest(".ver-video")) {
+    abrir(diaAbierto, false, true);
+    const v = $("#contenido video");
+    if (v) v.play().catch(() => {}); // arranca con el mismo toque; si el navegador no deja, queda el botón de play del video
+    return;
+  }
   const b = e.target.closest(".play");
   if (b) tocar(b.dataset.c);
   if (e.target.closest(".chip")) $("#musica").classList.toggle("oculto"); // muestra el reproductor por si no arrancó sola
