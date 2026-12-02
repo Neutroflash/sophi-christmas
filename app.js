@@ -84,7 +84,7 @@ pintarMudo();
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const PREVIEW = LOCAL && !new URLSearchParams(location.search).has("real"); // en local todo abierto; con ?real se ve como Sophi
 
-$("#titulo").textContent = `Para ${CONFIG.nombre}`;
+$("#titulo").textContent = CONFIG.nombre;
 if (PREVIEW)
   document.body.insertAdjacentHTML("afterbegin", `<a href="./?real" style="position:fixed;top:0;left:0;right:0;z-index:70;background:#e6bf6e;color:#1b0f40;font:600 .78rem -apple-system,Inter,sans-serif;letter-spacing:.06em;text-align:center;padding:7px 10px;text-decoration:none">MODO PRUEBA: todo desbloqueado, solo en tu computadora. Toca aquí para verlo como Sophi.</a>`);
 document.title = `Para ${CONFIG.nombre} 💜`;
