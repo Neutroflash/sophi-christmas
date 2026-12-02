@@ -222,7 +222,15 @@ function cuerpo(d) {
     const c = CANCIONES[d.cancion];
     return `<div class="c-centro"><div class="disco"></div><h2>${c.titulo}</h2><p class="artista">${c.artista}</p>
       <p class="${ley(d)}">${d.texto || ""}</p>
-      <button class="play" data-c="${d.cancion}"><i data-lucide="play"></i> Reproducir</button></div>`;
+      <div class="repro" data-c="${d.cancion}">
+        <div class="r-barra"><i></i></div>
+        <div class="r-tiempos"><span class="r-t">0:00</span><span class="r-d">–:––</span></div>
+        <div class="r-ctrl">
+          <button class="r-btn r-ini" aria-label="Desde el inicio"><i data-lucide="skip-back"></i></button>
+          <button class="r-pp" aria-label="Reproducir o pausar"><i data-lucide="play"></i></button>
+          <button class="r-btn r-lista" aria-label="Ver la playlist"><i data-lucide="list-music"></i></button>
+        </div>
+      </div></div>`;
   }
   if (d.tipo === "cupon") {
     // el vale es una entrada de concierto; al canjearlo queda sellado (se guarda en este navegador)
@@ -268,6 +276,7 @@ function abrir(n, primera, viendo, sinAnim) {
       : `<div class="pie"><span>✦</span><span>${CONFIG.nombre.toUpperCase()} · ${CONFIG.anio}</span><span>✦</span></div>`);
   if (fin) tocarFinal();
   iconos();
+  pintarRepro();
   $("#modal").classList.add("on");
   if (d.fondo && d.fondoArriba && !d.fondoEscala) {
     // portada a todo el ancho arriba; se funde con el fondo oscuro justo antes del título, sea corto o largo el texto
@@ -381,6 +390,19 @@ $("#contenido").addEventListener("click", (e) => {
     if (v) v.play().catch(() => {}); // arranca con el mismo toque; si el navegador no deja, queda el botón de play del video
     return;
   }
+  const rp = e.target.closest(".repro");
+  if (rp) { // controles del reproductor de la tarjeta
+    const k = rp.dataset.c, mia = yt && sonandoAhora === k; // ¿es esta la canción que está cargada?
+    if (e.target.closest(".r-pp")) { if (mia) (ytEstado === 1 ? yt.pauseVideo() : yt.playVideo()); else tocar(k, false); }
+    else if (e.target.closest(".r-ini")) { if (mia) { yt.seekTo(0, true); yt.playVideo(); } else tocar(k, false); }
+    else if (e.target.closest(".r-lista")) $("#musica").classList.toggle("oculto");
+    else if (e.target.closest(".r-barra") && mia) {
+      const b = rp.querySelector(".r-barra").getBoundingClientRect(), dur = yt.getDuration();
+      if (dur) yt.seekTo(Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)) * dur, true);
+    }
+    pintarRepro();
+    return;
+  }
   const cb = e.target.closest(".canjear");
   if (cb) {
     if (!cb.classList.contains("seguro")) { // primer toque: pide confirmar, para que no se canjee por accidente
@@ -484,19 +506,63 @@ function pintarLista() {
     .join("");
 }
 pintarLista();
-function sonar(ids, clave, mostrar) {
+// --- control del reproductor de YouTube (su API oficial), para pausar, adelantar y leer el avance ---
+let yt = null, ytApi = false, ytEstado = -1, tRespaldo = 0;
+(() => { const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.async = true; document.head.appendChild(s); })();
+window.onYouTubeIframeAPIReady = () => { ytApi = true; engancharYT(); };
+function engancharYT() {
+  if (!ytApi || !$("#yt")) return;
+  new YT.Player("yt", {
+    events: {
+      onReady: (e) => { yt = e.target; },
+      onStateChange: (e) => {
+        ytEstado = e.data; // 1 = sonando, 2 = en pausa
+        // la playlist avanza sola: se mira qué video suena para saber qué canción es
+        const id = yt && yt.getVideoData ? yt.getVideoData().video_id : null;
+        const k = Object.keys(CANCIONES).find((c) => CANCIONES[c].yt === id);
+        if (k && k !== sonandoAhora) { sonandoAhora = k; pintarLista(); }
+        $("#fab").classList.toggle("sonando", e.data === 1);
+        pintarRepro();
+      },
+    },
+  });
+}
+const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+// pone al día la barra, los tiempos y el botón de la tarjeta de canción que esté abierta
+function pintarRepro() {
+  const el = $("#contenido .repro");
+  if (!el) return;
+  const mia = yt && sonandoAhora === el.dataset.c && yt.getDuration;
+  const dur = mia ? yt.getDuration() || 0 : 0, t = mia ? yt.getCurrentTime() || 0 : 0;
+  el.querySelector(".r-barra i").style.width = (dur ? Math.min(100, (t / dur) * 100) : 0) + "%";
+  el.querySelector(".r-t").textContent = mmss(t);
+  el.querySelector(".r-d").textContent = dur ? mmss(dur) : "–:––";
+  const icono = mia && ytEstado === 1 ? "pause" : "play";
+  if (el.dataset.icono !== icono) {
+    el.dataset.icono = icono;
+    el.querySelector(".r-pp").innerHTML = `<i data-lucide="${icono}"></i>`;
+    iconos();
+  }
+}
+setInterval(pintarRepro, 500);
+function sonar(ids, clave, mostrar, respaldo) {
+  yt = null; ytEstado = -1;
   $("#player").innerHTML =
-    `<iframe src="https://www.youtube.com/embed/${ids[0]}?autoplay=1&loop=1&playsinline=1&playlist=${ids.join(",")}"
+    `<iframe id="yt" src="https://www.youtube.com/embed/${ids[0]}?autoplay=1&loop=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}&playlist=${ids.join(",")}"
       allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   document.querySelectorAll("#lista button").forEach((b) => b.classList.toggle("activa", b.dataset.c === clave));
   if (mostrar) $("#musica").classList.remove("oculto");
   $("#fab").classList.add("sonando");
   sonandoAhora = clave;
+  engancharYT();
+  // si a los 3 segundos no arrancó (pasa en algunos celulares), se muestra el reproductor para darle play a mano
+  clearTimeout(tRespaldo);
+  if (respaldo) tRespaldo = setTimeout(() => { if (ytEstado !== 1) $("#musica").classList.remove("oculto"); }, 3000);
 }
-function tocar(k) {
+function tocar(k, mostrar = true) {
   // la canción elegida primero y luego el resto, en bucle
   const claves = clavesVisibles(), i = Math.max(0, claves.indexOf(k));
-  sonar([...claves.slice(i), ...claves.slice(0, i)].map((c) => CANCIONES[c].yt), k, true);
+  sonar([...claves.slice(i), ...claves.slice(0, i)].map((c) => CANCIONES[c].yt), k, mostrar, true);
 }
 // canción de fondo de la carta final: empieza sola al abrirla, con el reproductor oculto
 function tocarFinal() {

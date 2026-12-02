@@ -238,6 +238,17 @@ footer{text-align:center;margin-top:34px;font-family:var(--serif);font-style:ita
 .vale::before{left:-10px}.vale::after{right:-10px}
 .vale small{display:block;letter-spacing:.4em;color:var(--oro);font-size:.62rem;margin-bottom:8px;font-weight:500}
 .firma{font-family:var(--sans)!important;font-size:.6rem!important;letter-spacing:.24em;text-transform:uppercase;color:#ffffff80!important}
+/* reproductor dentro de las tarjetas de canciones */
+.repro{position:relative;z-index:5;width:100%;margin-top:2px}
+.r-barra{position:relative;height:5px;border-radius:9px;background:#ffffff33;cursor:pointer}
+.r-barra::before{content:"";position:absolute;inset:-11px 0}
+.r-barra i{position:relative;display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--rosa),var(--lila))}
+.r-barra i::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #000b}
+.r-tiempos{display:flex;justify-content:space-between;margin-top:7px;font-family:var(--mono);font-size:.56rem;letter-spacing:.08em;color:#ffffffb3}
+.r-ctrl{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:-2px}
+.r-btn,.r-pp{display:grid;place-items:center;border:0;border-radius:50%;cursor:pointer;color:#fff}
+.r-btn{width:40px;height:40px;background:none;font-size:1.15rem}
+.r-pp{width:52px;height:52px;background:var(--rosa);font-size:1.3rem;box-shadow:0 8px 20px #0009}
 /* vales con forma de entrada de concierto: cuerpo + talón con código de barras */
 .entrada{position:relative;width:100%;filter:drop-shadow(0 12px 22px #000b)}
 .e-cuerpo,.e-talon{background:#0f0730f7;border:1px solid #e6bf6e8c;border-radius:14px}
@@ -414,6 +425,6 @@ footer{text-align:center;margin-top:34px;font-family:var(--serif);font-style:ita
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script src="dias.js?v=54"></script>
-<script src="app.js?v=55"></script>
+<script src="app.js?v=56"></script>
 </body>
 </html>
