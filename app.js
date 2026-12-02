@@ -60,6 +60,11 @@ const Sonido = (() => {
     sobre() { soplo(0, 0.35, 300, 900, 0.07); nota(1318.5, 0.12, 0.5, 0.05); },
     rasgar() { soplo(0, 0.32, 3200, 700, 0.14); soplo(0.06, 0.22, 5000, 1800, 0.09); },
     toque() { nota(880, 0, 0.12, 0.06); },
+    encender() {
+      nota(1900, 0, 0.05, 0.1, "square"); nota(140, 0, 0.25, 0.14);              // clic del interruptor
+      soplo(0.12, 1.3, 300, 2600, 0.06);                                        // la luz que se expande
+      [659.25, 784, 987.77, 1318.5, 1568, 1975.5].forEach((f, i) => campana(f, 0.3 + i * 0.11, 0.08));
+    },
     casita() {
       soplo(0.1, 1.5, 180, 700, 0.07); nota(82, 0.1, 0.5, 0.16);
       [784, 1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => campana(f, 0.9 + i * 0.13, 0.085));
@@ -474,6 +479,7 @@ iconos();
 // ---------- estrellas, nieve y océano morado ----------
 const cv = $("#nieve"), cx = cv.getContext("2d");
 let W, H, copos = [], estrellas = [], luces = [];
+let oceanoT = -1e9; // momento en que se enciende el océano de lightsticks (ya encendido, salvo que haya intro)
 // una lucecita de lightstick ya dibujada, para estamparla muchas veces sin costo
 function destello(centro, medio) {
   const c = document.createElement("canvas");
@@ -517,9 +523,12 @@ addEventListener("resize", medir); medir();
   }
   // lightsticks: se mecen a los lados y una ola de brillo recorre al público
   cx.globalCompositeOperation = "lighter";
+  const enc = (t - oceanoT) / 1000; // segundos desde que se encendió: las luces prenden del centro hacia los lados
   for (const l of luces) {
+    const pr = Math.min(1, enc * 1.3 - (Math.abs(l.x - W / 2) / W) * 1.7);
+    if (pr <= 0) continue;
     const lado = l.r * 3.4, ola = 0.55 + 0.45 * Math.sin(l.x * 0.006 - t * 0.0011);
-    cx.globalAlpha = l.a * ola;
+    cx.globalAlpha = l.a * ola * pr;
     cx.drawImage(LUZ[l.s], l.x + Math.sin(t * l.v + l.f) * l.r * 0.9 - lado / 2, l.y + Math.cos(t * l.v * 1.3 + l.f) * l.r * 0.25 - lado / 2, lado, lado);
   }
   cx.globalCompositeOperation = "source-over";
@@ -533,16 +542,19 @@ addEventListener("resize", medir); medir();
   requestAnimationFrame(cielo);
 })(0);
 
-// ---------- intro: se abre la casita y se entra al calendario (una vez por visita) ----------
+// ---------- intro: Sophi enciende un lightstick y con él se prende el océano morado (una vez por visita) ----------
 (function () {
   const intro = $("#intro");
   let vista = false;
   try { vista = !!sessionStorage.getItem("intro"); } catch {}
   if (vista || !window.gsap) return intro.remove();
   document.body.style.overflow = "hidden";
+  oceanoT = Infinity; // el público espera a oscuras
+  gsap.set(".halo,.onda", { xPercent: -50, yPercent: -50 });
   intro.addEventListener("click", () => {
-    Sonido.casita();
+    Sonido.encender();
     $(".intro-h").style.animation = "none";
+    const stick = $("#stick"), meta = $(".edicion img");
     gsap.timeline({
       onComplete() {
         intro.remove();
@@ -550,12 +562,26 @@ addEventListener("resize", medir); medir();
         try { sessionStorage.setItem("intro", "1"); } catch {}
       },
     })
-      .to(".intro-h", { opacity: 0, duration: 0.3 })
-      .to(".hoja.izq", { rotationY: -118, duration: 1.6, ease: "power2.inOut" }, 0.1)
-      .to(".hoja.der", { rotationY: 118, duration: 1.6, ease: "power2.inOut" }, 0.1)
-      .to(".luz", { opacity: 1, scale: 1.7, duration: 1.5, ease: "power2.out" }, 0.4)
-      .to(".intro-t", { opacity: 0, y: -20, duration: 0.5 }, 1.6)
-      .to(".casa", { scale: 11, duration: 1.3, ease: "power3.in", transformOrigin: "50% 72%" }, 1.7)
-      .to(intro, { opacity: 0, duration: 0.6 }, 2.5);
+      .to(".intro-h", { opacity: 0, duration: 0.25 })
+      // parpadea como un foco y queda encendido
+      .to(".luz-on", { opacity: 1, duration: 0.07 }, 0.05)
+      .to(".luz-on", { opacity: 0.25, duration: 0.07 }, 0.14)
+      .to(".luz-on", { opacity: 1, duration: 0.12 }, 0.24)
+      .call(() => intro.classList.add("prendido"), null, 0.24)
+      .fromTo(".halo", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 0.24)
+      .fromTo(".onda", { opacity: 0.9, scale: 1 }, { opacity: 0, scale: 14, duration: 1.2, ease: "power2.out" }, 0.3)
+      // se enciende el público y aparece el calendario detrás
+      .call(() => { oceanoT = performance.now(); }, null, 0.5)
+      .to(intro, { backgroundColor: "rgba(3,1,9,0)", duration: 1.1, ease: "power1.inOut" }, 0.7)
+      .to(".intro-t", { opacity: 0, y: -16, duration: 0.3 }, 0.62) // se va antes de que asome el título de la cabecera
+      // el lightstick vuela a su lugar en el sello de la cabecera
+      .to(stick, {
+        duration: 0.85, ease: "power3.inOut",
+        x: () => { const s = stick.getBoundingClientRect(), m = meta.getBoundingClientRect(); return m.left + m.width / 2 - (s.left + s.width / 2); },
+        y: () => { const s = stick.getBoundingClientRect(), m = meta.getBoundingClientRect(); return m.top + m.height / 2 - (s.top + s.height / 2); },
+        scale: () => meta.getBoundingClientRect().height / stick.getBoundingClientRect().height,
+      }, 1.55)
+      .to(".halo", { opacity: 0, duration: 0.5 }, 1.7)
+      .to(intro, { opacity: 0, duration: 0.25 }, 2.4);
   }, { once: true });
 })();
