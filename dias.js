@@ -27,6 +27,7 @@ const CANCIONES = {
 // a la vista (0% = borde izquierdo, 100% = borde derecho). Con completa: true la foto se muestra entera, sin recorte.
 // Con llenar: true una foto muy angosta llena el marco (se recorta arriba y abajo; foco: "50% 45%" elige la altura).
 // Con fondoPos: "88% 50%" se elige qué parte del fondo queda a la vista (0% = izquierda, 100% = derecha).
+// Con fondoEscala: "74%" (junto a fondoArriba) la imagen se achica para dejar más sitio al texto; textoChico: true achica el texto.
 // Con textoArriba: true el texto va en la parte de arriba de la tarjeta (cuando lo importante de la foto está abajo).
 // Con holoSuave: true el holograma de esa tarjeta es más suave (para fotos de ustedes).
 // Con fondoArriba: true la imagen se ve entera en la parte de arriba (útil para imágenes cuadradas, como portadas).
@@ -44,7 +45,7 @@ const DIAS = [
   /* 10 */ { tipo: "mensaje", fondo: "fotos/fondo10.webp", fondoPos: "88% 50%", holoSuave: true, titulo: "Razón #3", texto: "Siempre puedo ser yo contigo. Disfrutamos mucho haciendo cualquier cosa juntos." },
   /* 11 */ { tipo: "cupon", fondo: "fotos/fondo11.jpg", fondoPos: "50% 85%", titulo: "Noche de película", texto: "Tú eliges la película y los snacks. Yo no opino." },
   /* 12 */ { tipo: "foto", foto: "fotos/foto4.webp", foco: "100% 50%", texto: "Mitad del camino. Nuestra primera salida a Lima &lt;3" },
-  /* 13 */ { tipo: "cancion", cancion: "wings", texto: "Mientras estabas adentro del estadio, quería tener alas para estar contigo dentro, abrazarte mucho y besarte mientras sonaba Wings." },
+  /* 13 */ { tipo: "cancion", fondo: "fotos/fondo13.jpg", fondoArriba: true, fondoEscala: "74%", textoChico: true, cancion: "wings", texto: "Mientras estabas adentro del estadio, quería tener alas para estar contigo dentro, abrazarte mucho y besarte mientras sonaba Wings." },
   /* 14 */ { tipo: "foto", foto: "fotos/foto5.webp", foco: "55% 50%", texto: "Intento de hacer los memes de Instagram. Me haces feliz siempre." },
   /* 15 */ { tipo: "cupon", titulo: "Un picnic en el campo", texto: "Solos tú y yo." },
   /* 16 */ { tipo: "foto", foto: "fotos/foto6.webp", foco: "60% 50%", texto: "Nunca olvidaré este día: llegamos cansados del Parque de las Aguas." },

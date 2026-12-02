@@ -213,10 +213,11 @@ function fotoLista(img) {
 const tarjeta = $("#tarjeta");
 function abrir(n, primera) {
   const d = DIAS[n - 1], tipo = tipoDe(d);
-  tarjeta.className = "tarjeta t-" + tipo + (d.fondo ? " con-fondo" : "") + (d.fondoArriba ? " fondo-arriba" : "") + (d.holoSuave ? " holo-suave" : "") + (d.textoArriba ? " texto-arriba" : "");
+  tarjeta.className = "tarjeta t-" + tipo + (d.fondo ? " con-fondo" : "") + (d.fondoArriba ? " fondo-arriba" : "") + (d.holoSuave ? " holo-suave" : "") + (d.textoArriba ? " texto-arriba" : "") + (d.textoChico ? " texto-chico" : "");
   tarjeta.style.backgroundImage = !d.fondo ? ""
-    : `linear-gradient(180deg,${d.textoArriba ? "#0b0620f2 0%,#0b0620d9 28%,#0b062026 52%,#0b062026 84%,#0b0620b3 100%" : d.fondoArriba ? "#0b062099 0%,#0b062000 16%,#0b062000 44%,#0b0620 66%" : "#0b0620a6 0%,#0b062026 20%,#0b062026 40%,#0b0620f2 80%"}),url('${d.fondo}')`;
-  tarjeta.style.backgroundPosition = d.fondo && d.fondoPos ? `center, ${d.fondoPos}` : "";
+    : `linear-gradient(180deg,${d.textoArriba ? "#0b0620f2 0%,#0b0620d9 28%,#0b062026 52%,#0b062026 84%,#0b0620b3 100%" : d.fondoEscala ? "#0b062000 0%,#0b062000 54%,#0b0620 63%" : d.fondoArriba ? "#0b062099 0%,#0b062000 16%,#0b062000 44%,#0b0620 66%" : "#0b0620a6 0%,#0b062026 20%,#0b062026 40%,#0b0620f2 80%"}),url('${d.fondo}')`;
+  tarjeta.style.backgroundPosition = d.fondo && d.fondoEscala ? "0 0, 50% 32px" : d.fondo && d.fondoPos ? `center, ${d.fondoPos}` : "";
+  tarjeta.style.backgroundSize = d.fondo && d.fondoEscala ? `100% 100%, ${d.fondoEscala} auto` : "";
   const fin = tipo === "carta" && CANCIONES[CONFIG.cancionFinal];
   $("#contenido").innerHTML =
     `<div class="c-top"><span>DÍA ${dos(n)}</span><i data-lucide="${ICONO[tipo]}"></i></div>${cuerpo(d)}` +
@@ -225,6 +226,12 @@ function abrir(n, primera) {
   if (fin) tocarFinal();
   iconos();
   $("#modal").classList.add("on");
+  if (d.fondo && d.fondoEscala) {
+    // (se mide con la tarjeta ya visible) la imagen ocupa como mucho fondoEscala del ancho, y nunca baja hasta el título
+    const h2 = $("#contenido h2"), tope = h2 ? h2.offsetTop - 44 : Infinity;
+    const lado = Math.max(90, Math.min(tarjeta.clientWidth * parseFloat(d.fondoEscala) / 100, tope));
+    tarjeta.style.backgroundSize = `100% 100%, ${lado}px auto`;
+  }
   if (window.gsap) {
     gsap.fromTo("#modal", { opacity: 0 }, { opacity: 1, duration: 0.3 });
     gsap.fromTo("#marco", { rotationY: -160, scale: 0.45, opacity: 0 },
