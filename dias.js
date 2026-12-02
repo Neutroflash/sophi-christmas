@@ -51,7 +51,7 @@ const DIAS = [
   /* 16 */ { tipo: "foto", foto: "fotos/foto6.webp", foco: "60% 50%", texto: "Nunca olvidaré este día: llegamos cansados del Parque de las Aguas." },
   /* 17 */ { tipo: "foto", fondo: "fotos/fondo17.webp", video: "fotos/video1.mp4", texto: "Dale play ▶" },
   /* 18 */ { tipo: "cancion", fondo: "fotos/fondo18.jpg", fondoArriba: true, fondoEscala: "84%", cancion: "bodytobody", texto: "Esta canción me hizo llorar pensando en ti mientras la escuchaba afuera del concierto T-T" },
-  /* 19 */ { tipo: "cupon", titulo: "Un pollo a la brasa", texto: "Invitado por mí." },
+  /* 19 */ { tipo: "cupon", fondo: "fotos/fondo19.jpg", textoArriba: true, titulo: "Un pollo a la brasa", texto: "Invitado por mí." },
   /* 20 */ { tipo: "foto", foto: "fotos/foto7.webp", texto: "Jugando juntos y, obviamente, ganando." },
   /* 21 */ { tipo: "foto", foto: "fotos/foto8.webp", texto: "Una de mis fotos favoritas. Eres mi lugar seguro y favorito." },
   /* 22 */ { tipo: "cancion", cancion: "intothesun", texto: "Poco a poco llegando y asomándonos a la Nochebuena." },
