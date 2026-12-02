@@ -4,6 +4,81 @@ const ICONO = { mensaje: "heart", foto: "camera", video: "clapperboard", cancion
 const iconos = () => window.lucide && lucide.createIcons();
 const dos = (n) => String(n).padStart(2, "0");
 
+// ---------- sonidos (generados con Web Audio, sin archivos) ----------
+const Sonido = (() => {
+  let ctx, activo = true;
+  try { activo = localStorage.getItem("sonido") !== "0"; } catch {}
+  function ac() {
+    if (!activo) return null;
+    if (!ctx) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      ctx = new C();
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+  function nota(f, cuando = 0, dur = 0.9, vol = 0.12, tipo = "sine") {
+    const c = ac(); if (!c) return;
+    const t = c.currentTime + cuando, o = c.createOscillator(), g = c.createGain();
+    o.type = tipo; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  // campanita: nota con armónicos que se apagan rápido
+  const campana = (f, cuando, vol = 0.1) => { nota(f, cuando, 1.1, vol); nota(f * 2.76, cuando, 0.5, vol * 0.25); nota(f * 5.4, cuando, 0.25, vol * 0.1); };
+  // soplo: ruido filtrado que sube o baja, como un "whoosh"
+  function soplo(cuando = 0, dur = 0.5, f0 = 400, f1 = 1800, vol = 0.08) {
+    const c = ac(); if (!c) return;
+    const t = c.currentTime + cuando, n = Math.floor(c.sampleRate * dur);
+    const b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = b; fl.type = "bandpass"; fl.Q.value = 1.2;
+    fl.frequency.setValueAtTime(f0, t);
+    fl.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + dur * 0.3);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(fl).connect(g).connect(c.destination);
+    s.start(t);
+  }
+  return {
+    abrir() { soplo(0, 0.45); [1046.5, 1318.5, 1568, 2093].forEach((f, i) => campana(f, 0.12 + i * 0.09)); },
+    reabrir() { soplo(0, 0.3, 500, 1400, 0.06); campana(1568, 0.08, 0.07); },
+    final() {
+      soplo(0, 0.6);
+      [523.25, 659.25, 784, 1046.5, 1318.5, 1568, 2093].forEach((f, i) => campana(f, 0.1 + i * 0.11, 0.11));
+      [1046.5, 1318.5, 1568].forEach((f) => campana(f, 1.1, 0.08));
+    },
+    bloqueada() { nota(196, 0, 0.14, 0.14, "triangle"); nota(147, 0.11, 0.2, 0.14, "triangle"); },
+    cerrar() { soplo(0, 0.28, 1500, 350, 0.05); },
+    toque() { nota(880, 0, 0.12, 0.06); },
+    casita() {
+      soplo(0.1, 1.5, 180, 700, 0.07); nota(82, 0.1, 0.5, 0.16);
+      [784, 1046.5, 1318.5, 1568, 2093, 2637].forEach((f, i) => campana(f, 0.9 + i * 0.13, 0.085));
+      soplo(1.7, 1.2, 300, 3000, 0.07);
+    },
+    get activo() { return activo; },
+    alternar() {
+      activo = !activo;
+      try { localStorage.setItem("sonido", activo ? "1" : "0"); } catch {}
+      if (activo) this.toque();
+      return activo;
+    },
+  };
+})();
+function pintarMudo() {
+  $("#mudo").innerHTML = `<i data-lucide="${Sonido.activo ? "volume-2" : "volume-x"}"></i>`;
+  $("#mudo").setAttribute("aria-label", Sonido.activo ? "Silenciar sonidos" : "Activar sonidos");
+  iconos();
+}
+$("#mudo").onclick = () => { Sonido.alternar(); pintarMudo(); };
+pintarMudo();
+
 // Modo prueba: ?preview abre todo, pero SOLO en tu computadora (localhost). Publicado no funciona.
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const PREVIEW = LOCAL && new URLSearchParams(location.search).has("preview");
@@ -68,11 +143,13 @@ $("#grid").addEventListener("click", (e) => {
   if (!b) return;
   const n = +b.dataset.n;
   if (!desbloqueado(n)) {
+    Sonido.bloqueada();
     b.classList.add("tiembla");
     setTimeout(() => b.classList.remove("tiembla"), 450);
     return aviso(`Esta puerta se abre el ${n} de diciembre`);
   }
   const primera = guardarAbierta(n);
+  if (!primera) Sonido.reabrir(); else if (n === DIAS.length) Sonido.final(); else Sonido.abrir();
   abrir(n, primera);
   pintar(false);
 });
@@ -142,6 +219,7 @@ function abrir(n, primera) {
   if (primera) setTimeout(() => fiesta(n === DIAS.length), 450);
 }
 function cerrar() {
+  if ($("#modal").classList.contains("on")) Sonido.cerrar();
   $("#modal").classList.remove("on");
   $("#contenido").innerHTML = ""; // detiene el video si estaba sonando
 }
@@ -213,6 +291,7 @@ $("#lista").addEventListener("click", (e) => {
   if (b) tocar(b.dataset.c);
 });
 $("#fab").onclick = () => {
+  Sonido.toque();
   if (!$("#player").firstChild) return tocar(claves[0]);
   $("#musica").classList.toggle("oculto");
 };
@@ -260,6 +339,7 @@ addEventListener("resize", medir); medir();
   if (vista || !window.gsap) return intro.remove();
   document.body.style.overflow = "hidden";
   intro.addEventListener("click", () => {
+    Sonido.casita();
     $(".intro-h").style.animation = "none";
     gsap.timeline({
       onComplete() {

@@ -154,6 +154,8 @@ footer{text-align:center;margin-top:34px;font-family:var(--serif);font-style:ita
 /* ---------- música ---------- */
 #fab{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:56px;height:56px;border-radius:50%;border:1px solid #a98bff;cursor:pointer;
   font-size:1.35rem;color:#fff;display:grid;place-items:center;background:var(--rosa);box-shadow:0 10px 28px #000a}
+#mudo{position:fixed;right:84px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 6px);z-index:40;width:44px;height:44px;border-radius:50%;cursor:pointer;
+  font-size:1.1rem;display:grid;place-items:center;background:var(--solido);border:1px solid var(--linea);box-shadow:0 8px 20px #0009}
 #fab.sonando{animation:pulso 2s ease-in-out infinite}
 @keyframes pulso{50%{box-shadow:0 10px 28px #000a,0 0 0 10px #7c4dff38}}
 #musica{position:fixed;right:16px;bottom:86px;z-index:40;width:min(calc(100vw - 32px),330px);background:#0f0728;border:1px solid var(--linea);
@@ -263,13 +265,14 @@ footer{text-align:center;margin-top:34px;font-family:var(--serif);font-style:ita
   <div id="player"></div>
   <ul id="lista"></ul>
 </div>
+<button id="mudo" aria-label="Sonido"></button>
 <button id="fab" aria-label="Música"><i data-lucide="music"></i></button>
 <div id="aviso"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="dias.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="dias.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
