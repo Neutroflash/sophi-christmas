@@ -47,7 +47,7 @@ const DIAS = [
   /* 12 */ { tipo: "foto", foto: "fotos/foto4.webp", foco: "100% 50%", texto: "Mitad del camino. Nuestra primera salida a Lima &lt;3" },
   /* 13 */ { tipo: "cancion", fondo: "fotos/fondo13.jpg", fondoArriba: true, fondoEscala: "74%", textoChico: true, cancion: "wings", texto: "Mientras estabas adentro del estadio, quería tener alas para estar contigo dentro, abrazarte mucho y besarte mientras sonaba Wings." },
   /* 14 */ { tipo: "foto", foto: "fotos/foto5.webp", foco: "55% 50%", texto: "Intento de hacer los memes de Instagram. Me haces feliz siempre." },
-  /* 15 */ { tipo: "cupon", titulo: "Un picnic en el campo", texto: "Solos tú y yo." },
+  /* 15 */ { tipo: "cupon", fondo: "fotos/fondo15.jpg", fondoPos: "50% 100%", textoArriba: true, titulo: "Un picnic en el campo", texto: "Solos tú y yo." },
   /* 16 */ { tipo: "foto", foto: "fotos/foto6.webp", foco: "60% 50%", texto: "Nunca olvidaré este día: llegamos cansados del Parque de las Aguas." },
   /* 17 */ { tipo: "foto", video: "fotos/video1.mp4", texto: "Dale play ▶" },
   /* 18 */ { tipo: "cancion", cancion: "bodytobody", texto: "Esta canción me hizo llorar pensando en ti mientras la escuchaba afuera del concierto T-T" },
