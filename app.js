@@ -212,9 +212,9 @@ function fotoLista(img) {
 const tarjeta = $("#tarjeta");
 function abrir(n, primera) {
   const d = DIAS[n - 1], tipo = tipoDe(d);
-  tarjeta.className = "tarjeta t-" + tipo + (d.fondo ? " con-fondo" : "") + (d.fondoArriba ? " fondo-arriba" : "") + (d.holoSuave ? " holo-suave" : "");
+  tarjeta.className = "tarjeta t-" + tipo + (d.fondo ? " con-fondo" : "") + (d.fondoArriba ? " fondo-arriba" : "") + (d.holoSuave ? " holo-suave" : "") + (d.textoArriba ? " texto-arriba" : "");
   tarjeta.style.backgroundImage = !d.fondo ? ""
-    : `linear-gradient(180deg,${d.fondoArriba ? "#0b062099 0%,#0b062000 16%,#0b062000 44%,#0b0620 66%" : "#0b0620a6 0%,#0b062026 20%,#0b062026 40%,#0b0620f2 80%"}),url('${d.fondo}')`;
+    : `linear-gradient(180deg,${d.textoArriba ? "#0b0620f2 0%,#0b0620d9 28%,#0b062026 52%,#0b062026 84%,#0b0620b3 100%" : d.fondoArriba ? "#0b062099 0%,#0b062000 16%,#0b062000 44%,#0b0620 66%" : "#0b0620a6 0%,#0b062026 20%,#0b062026 40%,#0b0620f2 80%"}),url('${d.fondo}')`;
   const fin = tipo === "carta" && CANCIONES[CONFIG.cancionFinal];
   $("#contenido").innerHTML =
     `<div class="c-top"><span>DÍA ${dos(n)}</span><i data-lucide="${ICONO[tipo]}"></i></div>${cuerpo(d)}` +
