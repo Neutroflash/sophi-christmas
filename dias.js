@@ -56,7 +56,7 @@ const DIAS = [
   /* 21 */ { tipo: "foto", foto: "fotos/foto8.webp", texto: "Una de mis fotos favoritas. Eres mi lugar seguro y favorito." },
   /* 22 */ { tipo: "cancion", fondo: "fotos/fondo22.jpg", fondoArriba: true, fondoEscala: "84%", cancion: "intothesun", texto: "Poco a poco llegando y asomándonos a la Nochebuena." },
   /* 23 */ { tipo: "foto", foto: "fotos/foto9.jpg", texto: "Mañana es el gran día…" },
-  /* 24 */ { tipo: "carta", titulo: "Feliz Navidad, Sophi", parrafos: [
+  /* 24 */ { tipo: "carta", fondo: "fotos/fondo24.webp", titulo: "Feliz Navidad, Sophi", parrafos: [
     "¿Sabes? Este día del año casi ni lo celebraba antes. Era un día muy común para mí y, pues, la pasaba muy solo.",
     "Desde que te conocí soy feliz cada día y amo mucho estar a tu lado, sintiendo todo de ti.",
     "En esta Navidad lo único que pido como regalo es estar siempre a tu lado, viviendo lo bonito que sentimos, amándonos cada día más, viviendo mucho más.",

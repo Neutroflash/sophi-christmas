@@ -202,6 +202,10 @@ function cuerpo(d) {
   if (d.tipo === "cupon")
     return `<div class="c-centro"><div class="vale"><small>VALE POR</small><h2>${d.titulo}</h2></div>
       <p class="leyenda">${d.texto || ""}</p><p class="firma">Canjeable con ${CONFIG.de}</p></div>`;
+  // carta con foto de fondo: primero la foto a tarjeta completa con un botón; al tocarlo aparece la carta sobre la foto oscurecida
+  if (d.tipo === "carta" && d.fondo && !d.viendo)
+    return `<div class="c-centro"><h2>${d.titulo}</h2>
+      <button class="play ver-video"><i data-lucide="mail-open"></i> Leer mi carta</button></div>`;
   if (d.tipo === "carta")
     return `<div class="carta"><h2>${d.titulo}</h2>${d.parrafos.map((p) => `<p>${p}</p>`).join("")}</div>`;
   return `<div class="c-centro"><span class="adorno"><i data-lucide="heart"></i></span><h2>${d.titulo || ""}</h2>
@@ -218,11 +222,11 @@ const tarjeta = $("#tarjeta");
 let diaAbierto = 0;
 function abrir(n, primera, viendo) {
   const d = { ...DIAS[n - 1], viendo }, tipo = tipoDe(d);
-  if (viendo) d.fondo = null; // al reproducir, la tarjeta vuelve a su fondo normal para no repetir la foto
+  if (viendo && d.video) d.fondo = null; // al reproducir, la tarjeta vuelve a su fondo normal para no repetir la foto
   diaAbierto = n;
   tarjeta.className = "tarjeta t-" + tipo + (d.fondo ? " con-fondo" : "") + (d.fondoArriba ? " fondo-arriba" : "") + (d.holoSuave ? " holo-suave" : "") + (d.textoArriba ? " texto-arriba" : "") + (d.textoChico ? " texto-chico" : "");
   tarjeta.style.backgroundImage = !d.fondo ? ""
-    : `linear-gradient(180deg,${d.textoArriba ? "#0b0620f2 0%,#0b0620d9 28%,#0b062026 52%,#0b062026 84%,#0b0620b3 100%" : d.fondoEscala ? "#0b062000 0%,#0b062000 100%" : d.fondoArriba ? "#0b062099 0%,#0b062000 16%,#0b062000 44%,#0b0620 66%" : "#0b0620a6 0%,#0b062026 20%,#0b062026 40%,#0b0620f2 80%"}),url('${d.fondo}')`;
+    : `linear-gradient(180deg,${d.viendo ? "#0b0620d1 0%,#0b0620e8 100%" : d.textoArriba ? "#0b0620f2 0%,#0b0620d9 28%,#0b062026 52%,#0b062026 84%,#0b0620b3 100%" : d.fondoEscala ? "#0b062000 0%,#0b062000 100%" : d.fondoArriba ? "#0b062099 0%,#0b062000 16%,#0b062000 44%,#0b0620 66%" : "#0b0620a6 0%,#0b062026 20%,#0b062026 40%,#0b0620f2 80%"}),url('${d.fondo}')`;
   tarjeta.style.backgroundPosition = d.fondo && d.fondoEscala ? "0 0, 50% 32px" : d.fondo && d.fondoPos ? `center, ${d.fondoPos}` : "";
   tarjeta.style.backgroundSize = d.fondo && d.fondoEscala ? `100% 100%, ${d.fondoEscala} auto` : "";
   const fin = tipo === "carta" && CANCIONES[CONFIG.cancionFinal];
