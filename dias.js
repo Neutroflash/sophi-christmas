@@ -50,7 +50,7 @@ const DIAS = [
   /* 15 */ { tipo: "cupon", fondo: "fotos/fondo15.jpg", fondoPos: "50% 100%", textoArriba: true, titulo: "Un picnic en el campo", texto: "Solos tú y yo." },
   /* 16 */ { tipo: "foto", foto: "fotos/foto6.webp", foco: "60% 50%", texto: "Nunca olvidaré este día: llegamos cansados del Parque de las Aguas." },
   /* 17 */ { tipo: "foto", fondo: "fotos/fondo17.webp", video: "fotos/video1.mp4", texto: "Dale play ▶" },
-  /* 18 */ { tipo: "cancion", cancion: "bodytobody", texto: "Esta canción me hizo llorar pensando en ti mientras la escuchaba afuera del concierto T-T" },
+  /* 18 */ { tipo: "cancion", fondo: "fotos/fondo18.jpg", fondoArriba: true, fondoEscala: "84%", cancion: "bodytobody", texto: "Esta canción me hizo llorar pensando en ti mientras la escuchaba afuera del concierto T-T" },
   /* 19 */ { tipo: "cupon", titulo: "Un pollo a la brasa", texto: "Invitado por mí." },
   /* 20 */ { tipo: "foto", foto: "fotos/foto7.webp", texto: "Jugando juntos y, obviamente, ganando." },
   /* 21 */ { tipo: "foto", foto: "fotos/foto8.webp", texto: "Una de mis fotos favoritas. Eres mi lugar seguro y favorito." },

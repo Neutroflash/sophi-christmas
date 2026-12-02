@@ -222,7 +222,7 @@ function abrir(n, primera, viendo) {
   diaAbierto = n;
   tarjeta.className = "tarjeta t-" + tipo + (d.fondo ? " con-fondo" : "") + (d.fondoArriba ? " fondo-arriba" : "") + (d.holoSuave ? " holo-suave" : "") + (d.textoArriba ? " texto-arriba" : "") + (d.textoChico ? " texto-chico" : "");
   tarjeta.style.backgroundImage = !d.fondo ? ""
-    : `linear-gradient(180deg,${d.textoArriba ? "#0b0620f2 0%,#0b0620d9 28%,#0b062026 52%,#0b062026 84%,#0b0620b3 100%" : d.fondoEscala ? "#0b062000 0%,#0b062000 54%,#0b0620 63%" : d.fondoArriba ? "#0b062099 0%,#0b062000 16%,#0b062000 44%,#0b0620 66%" : "#0b0620a6 0%,#0b062026 20%,#0b062026 40%,#0b0620f2 80%"}),url('${d.fondo}')`;
+    : `linear-gradient(180deg,${d.textoArriba ? "#0b0620f2 0%,#0b0620d9 28%,#0b062026 52%,#0b062026 84%,#0b0620b3 100%" : d.fondoEscala ? "#0b062000 0%,#0b062000 100%" : d.fondoArriba ? "#0b062099 0%,#0b062000 16%,#0b062000 44%,#0b0620 66%" : "#0b0620a6 0%,#0b062026 20%,#0b062026 40%,#0b0620f2 80%"}),url('${d.fondo}')`;
   tarjeta.style.backgroundPosition = d.fondo && d.fondoEscala ? "0 0, 50% 32px" : d.fondo && d.fondoPos ? `center, ${d.fondoPos}` : "";
   tarjeta.style.backgroundSize = d.fondo && d.fondoEscala ? `100% 100%, ${d.fondoEscala} auto` : "";
   const fin = tipo === "carta" && CANCIONES[CONFIG.cancionFinal];
