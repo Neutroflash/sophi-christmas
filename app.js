@@ -116,7 +116,8 @@ function pintar(animar) {
     const n = i + 1;
     const estado = !desbloqueado(n) ? "bloqueada" : abiertas.includes(n) ? "abierta" : "disponible";
     const icono = estado === "bloqueada" ? "lock" : estado === "abierta" ? ICONO[tipoDe(d)] : "sparkles";
-    const mini = estado === "abierta" && d.foto ? ` con-foto" style="--mini:url('${d.foto}')` : "";
+    const img = d.foto || d.fondo; // la miniatura sale de la foto o del fondo de la tarjeta
+    const mini = estado === "abierta" && img ? ` con-foto" style="--mini:url('${img}')` : "";
     return `<button class="puerta ${estado}${mini}" data-n="${n}" aria-label="Día ${n}">
       ${esHoy(n) ? '<span class="hoy">HOY</span>' : ""}
       <span class="mes">DIC</span><span class="num">${n}</span>
