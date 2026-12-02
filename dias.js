@@ -26,6 +26,7 @@ const CANCIONES = {
 // Las fotos horizontales se recortan a un cuadrado para llenar la tarjeta; foco: "60% 50%" dice qué parte queda
 // a la vista (0% = borde izquierdo, 100% = borde derecho). Con completa: true la foto se muestra entera, sin recorte.
 // Con llenar: true una foto muy angosta llena el marco (se recorta arriba y abajo; foco: "50% 45%" elige la altura).
+// Con fondoPos: "88% 50%" se elige qué parte del fondo queda a la vista (0% = izquierda, 100% = derecha).
 // Con textoArriba: true el texto va en la parte de arriba de la tarjeta (cuando lo importante de la foto está abajo).
 // Con holoSuave: true el holograma de esa tarjeta es más suave (para fotos de ustedes).
 // Con fondoArriba: true la imagen se ve entera en la parte de arriba (útil para imágenes cuadradas, como portadas).
@@ -40,7 +41,7 @@ const DIAS = [
   /* 7 */ { tipo: "mensaje", fondo: "fotos/fondo7.webp", textoArriba: true, holoSuave: true, titulo: "Razón #2", texto: "Siempre me motivas en mis peores momentos, me levantas el ánimo cuando me siento mal y me das el amor que necesito siempre." },
   /* 8 */ { tipo: "cancion", fondo: "fotos/fondo8.jpg", fondoArriba: true, cancion: "houseofcards", texto: "Esta canción me recuerda a cuando estamos solos…" },
   /* 9 */ { tipo: "foto", foto: "fotos/foto3.webp", foco: "40% 50%", texto: "Nuestra primera salida en familia.", credito: "Foto: Valeria" },
-  /* 10 */ { tipo: "mensaje", titulo: "Razón #3", texto: "Siempre puedo ser yo contigo. Disfrutamos mucho haciendo cualquier cosa juntos." },
+  /* 10 */ { tipo: "mensaje", fondo: "fotos/fondo10.webp", fondoPos: "88% 50%", holoSuave: true, titulo: "Razón #3", texto: "Siempre puedo ser yo contigo. Disfrutamos mucho haciendo cualquier cosa juntos." },
   /* 11 */ { tipo: "cupon", titulo: "Noche de película", texto: "Tú eliges la película y los snacks. Yo no opino." },
   /* 12 */ { tipo: "foto", foto: "fotos/foto4.webp", foco: "100% 50%", texto: "Mitad del camino. Nuestra primera salida a Lima &lt;3" },
   /* 13 */ { tipo: "cancion", cancion: "wings", texto: "Mientras estabas adentro del estadio, quería tener alas para estar contigo dentro, abrazarte mucho y besarte mientras sonaba Wings." },
