@@ -23,13 +23,14 @@ const CANCIONES = {
 
 // Un elemento por día, en orden (el primero es el 1 de diciembre).
 // Cualquier día puede llevar fondo: "fotos/archivo" para usar una foto como fondo de la tarjeta.
+// Con holoSuave: true el holograma de esa tarjeta es más suave (para fotos de ustedes).
 // Con fondoArriba: true la imagen se ve entera en la parte de arriba (útil para imágenes cuadradas, como portadas).
 // Tipos: "mensaje" | "foto" (con foto: o video:) | "cancion" | "cupon" | "carta" (con parrafos: [...])
 const DIAS = [
   /* 1 */ { tipo: "mensaje", fondo: "fotos/fondo1.webp", titulo: "Empieza la cuenta", texto: "24 días, 24 puertitas. Cada una es un pedacito de lo mucho que te quiero. Abre una por día… sin trampas 💜" },
   /* 2 */ { tipo: "foto", foto: "fotos/foto1.webp", texto: "Una de nuestras primeras salidas." },
   /* 3 */ { tipo: "cancion", fondo: "fotos/fondo3.webp", fondoArriba: true, cancion: "likecrazy", texto: "Esta canción fue de las primeras con las que entré a tu mundo. Desde ahí me siento like crazy." },
-  /* 4 */ { tipo: "mensaje", titulo: "Razón #1", texto: "Desde que te conocí nunca puedo dejar de pensar en ti. Alegras todas mis mañanas y mis días." },
+  /* 4 */ { tipo: "mensaje", fondo: "fotos/fondo4.webp", holoSuave: true, titulo: "Razón #1", texto: "Desde que te conocí nunca puedo dejar de pensar en ti. Alegras todas mis mañanas y mis días." },
   /* 5 */ { tipo: "foto", foto: "fotos/foto2.webp", texto: "Nuestro primer concierto, y el Chimmy que hizo de mí para que te acompañara cuando me quedé afuera." },
   /* 6 */ { tipo: "cupon", titulo: "Un postre en 7 Sopas", texto: "El que tú elijas." },
   /* 7 */ { tipo: "mensaje", titulo: "Razón #2", texto: "Siempre me motivas en mis peores momentos, me levantas el ánimo cuando me siento mal y me das el amor que necesito siempre." },
