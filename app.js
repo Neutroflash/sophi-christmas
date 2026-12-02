@@ -185,7 +185,7 @@ function cuerpo(d) {
     return `<div class="c-img"><video src="${d.video}" controls playsinline loop preload="metadata"></video></div>
       <p class="leyenda">${d.texto || ""}</p>${credito}`;
   if (d.tipo === "foto")
-    return `<div class="c-img" style="--img:url('${d.foto}')"><img src="${d.foto}" alt="" draggable="false"
+    return `<div class="c-img" style="--img:url('${d.foto}')"><img src="${d.foto}" alt="" draggable="false" style="object-position:${d.foco || "50% 50%"}" ${d.completa ? "" : `onload="fotoLista(this)"`}
       onerror="this.parentNode.textContent='Falta ${d.foto}'"></div><p class="leyenda">${d.texto || ""}</p>${credito}`;
   if (d.tipo === "cancion") {
     const c = CANCIONES[d.cancion];
@@ -202,6 +202,12 @@ function cuerpo(d) {
     <span class="raya"></span><p>${d.texto || ""}</p></div>`;
 }
 
+// según la forma de la foto: las horizontales van en un cuadro cuadrado y las casi verticales llenan su espacio
+function fotoLista(img) {
+  const r = img.naturalWidth / img.naturalHeight;
+  if (r > 1.1) img.parentNode.classList.add("horizontal");
+  else if (r > 0.68) img.parentNode.classList.add("llena");
+}
 const tarjeta = $("#tarjeta");
 function abrir(n, primera) {
   const d = DIAS[n - 1], tipo = tipoDe(d);

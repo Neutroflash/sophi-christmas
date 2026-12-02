@@ -23,26 +23,28 @@ const CANCIONES = {
 
 // Un elemento por día, en orden (el primero es el 1 de diciembre).
 // Cualquier día puede llevar fondo: "fotos/archivo" para usar una foto como fondo de la tarjeta.
+// Las fotos horizontales se recortan a un cuadrado para llenar la tarjeta; foco: "60% 50%" dice qué parte queda
+// a la vista (0% = borde izquierdo, 100% = borde derecho). Con completa: true la foto se muestra entera, sin recorte.
 // Con holoSuave: true el holograma de esa tarjeta es más suave (para fotos de ustedes).
 // Con fondoArriba: true la imagen se ve entera en la parte de arriba (útil para imágenes cuadradas, como portadas).
 // Tipos: "mensaje" | "foto" (con foto: o video:) | "cancion" | "cupon" | "carta" (con parrafos: [...])
 const DIAS = [
   /* 1 */ { tipo: "mensaje", fondo: "fotos/fondo1.webp", titulo: "Empieza la cuenta", texto: "24 días, 24 puertitas. Cada una es un pedacito de lo mucho que te quiero. Abre una por día… sin trampas 💜" },
-  /* 2 */ { tipo: "foto", foto: "fotos/foto1.webp", texto: "Una de nuestras primeras salidas." },
+  /* 2 */ { tipo: "foto", foto: "fotos/foto1.webp", foco: "60% 50%", texto: "Una de nuestras primeras salidas." },
   /* 3 */ { tipo: "cancion", fondo: "fotos/fondo3.webp", fondoArriba: true, cancion: "likecrazy", texto: "Esta canción fue de las primeras con las que entré a tu mundo. Desde ahí me siento like crazy." },
   /* 4 */ { tipo: "mensaje", fondo: "fotos/fondo4.webp", holoSuave: true, titulo: "Razón #1", texto: "Desde que te conocí nunca puedo dejar de pensar en ti. Alegras todas mis mañanas y mis días." },
   /* 5 */ { tipo: "foto", foto: "fotos/foto2.webp", texto: "Nuestro primer concierto, y el Chimmy que hizo de mí para que te acompañara cuando me quedé afuera." },
   /* 6 */ { tipo: "cupon", titulo: "Un postre en 7 Sopas", texto: "El que tú elijas." },
   /* 7 */ { tipo: "mensaje", titulo: "Razón #2", texto: "Siempre me motivas en mis peores momentos, me levantas el ánimo cuando me siento mal y me das el amor que necesito siempre." },
   /* 8 */ { tipo: "cancion", cancion: "houseofcards", texto: "Esta canción me recuerda a cuando estamos solos…" },
-  /* 9 */ { tipo: "foto", foto: "fotos/foto3.webp", texto: "Nuestra primera salida en familia.", credito: "Foto: Valeria" },
+  /* 9 */ { tipo: "foto", foto: "fotos/foto3.webp", foco: "40% 50%", texto: "Nuestra primera salida en familia.", credito: "Foto: Valeria" },
   /* 10 */ { tipo: "mensaje", titulo: "Razón #3", texto: "Siempre puedo ser yo contigo. Disfrutamos mucho haciendo cualquier cosa juntos." },
   /* 11 */ { tipo: "cupon", titulo: "Noche de película", texto: "Tú eliges la película y los snacks. Yo no opino." },
-  /* 12 */ { tipo: "foto", foto: "fotos/foto4.webp", texto: "Mitad del camino. Nuestra primera salida a Lima &lt;3" },
+  /* 12 */ { tipo: "foto", foto: "fotos/foto4.webp", foco: "100% 50%", texto: "Mitad del camino. Nuestra primera salida a Lima &lt;3" },
   /* 13 */ { tipo: "cancion", cancion: "wings", texto: "Mientras estabas adentro del estadio, quería tener alas para estar contigo dentro, abrazarte mucho y besarte mientras sonaba Wings." },
-  /* 14 */ { tipo: "foto", foto: "fotos/foto5.webp", texto: "Intento de hacer los memes de Instagram. Me haces feliz siempre." },
+  /* 14 */ { tipo: "foto", foto: "fotos/foto5.webp", foco: "55% 50%", texto: "Intento de hacer los memes de Instagram. Me haces feliz siempre." },
   /* 15 */ { tipo: "cupon", titulo: "Un picnic en el campo", texto: "Solos tú y yo." },
-  /* 16 */ { tipo: "foto", foto: "fotos/foto6.webp", texto: "Nunca olvidaré este día: llegamos cansados del Parque de las Aguas." },
+  /* 16 */ { tipo: "foto", foto: "fotos/foto6.webp", foco: "60% 50%", texto: "Nunca olvidaré este día: llegamos cansados del Parque de las Aguas." },
   /* 17 */ { tipo: "foto", video: "fotos/video1.mp4", texto: "Dale play ▶" },
   /* 18 */ { tipo: "cancion", cancion: "bodytobody", texto: "Esta canción me hizo llorar pensando en ti mientras la escuchaba afuera del concierto T-T" },
   /* 19 */ { tipo: "cupon", titulo: "Un pollo a la brasa", texto: "Invitado por mí." },
