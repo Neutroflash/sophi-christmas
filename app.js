@@ -471,17 +471,36 @@ $("#fab").onclick = () => {
 };
 iconos();
 
-// ---------- estrellas y nieve ----------
+// ---------- estrellas, nieve y océano morado ----------
 const cv = $("#nieve"), cx = cv.getContext("2d");
-let W, H, copos = [], estrellas = [];
+let W, H, copos = [], estrellas = [], luces = [];
+// una lucecita de lightstick ya dibujada, para estamparla muchas veces sin costo
+function destello(centro, medio) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 64;
+  const g = c.getContext("2d"), d = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  d.addColorStop(0, centro); d.addColorStop(0.1, centro); d.addColorStop(0.24, medio); d.addColorStop(0.5, "#7c4dff59"); d.addColorStop(1, "#7c4dff00");
+  g.fillStyle = d; g.fillRect(0, 0, 64, 64);
+  return c;
+}
+const LUZ = [destello("#ffffff", "#b79cff"), destello("#ffffff", "#e6d9ff")];
 function medir() {
   const dpr = Math.min(2, devicePixelRatio || 1);
   W = innerWidth; H = innerHeight;
   cv.width = W * dpr; cv.height = H * dpr;
   cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   estrellas = Array.from({ length: Math.min(160, W / 5) }, () => ({
-    x: Math.random() * W, y: Math.random() * H * 0.8, r: Math.random() * 1.1 + 0.3, f: Math.random() * 6.28, v: Math.random() * 0.0016 + 0.0005,
+    x: Math.random() * W, y: Math.random() * H * 0.7, r: Math.random() * 1.1 + 0.3, f: Math.random() * 6.28, v: Math.random() * 0.0016 + 0.0005,
   }));
+  // el público: filas de lightsticks, chicas y juntas al fondo, grandes y separadas adelante
+  luces = [];
+  const FILAS = 6;
+  for (let f = 0; f < FILAS; f++) {
+    const p = f / (FILAS - 1), y = H * (0.78 + p * p * 0.2), paso = 16 + p * 30, tam = 4.5 + p * 12;
+    for (let x = -Math.random() * paso; x < W + paso; x += paso * (0.7 + Math.random() * 0.6))
+      luces.push({ x, y: y + (Math.random() - 0.5) * paso * 0.5, r: tam * (0.75 + Math.random() * 0.5), f: Math.random() * 6.28,
+        v: 0.0011 + Math.random() * 0.001, a: 0.5 + p * 0.5, s: Math.random() < 0.16 ? 1 : 0 });
+  }
   copos = Array.from({ length: Math.min(110, W / 8) }, () => {
     const z = Math.random(); // profundidad: los cercanos son más grandes y rápidos
     return { x: Math.random() * W, y: Math.random() * H, r: 0.7 + z * 2.6, v: 0.25 + z * 0.9, f: Math.random() * 6.28, a: 0.35 + z * 0.55 };
@@ -495,6 +514,14 @@ addEventListener("resize", medir); medir();
     cx.fillStyle = "#fff";
     cx.beginPath(); cx.arc(e.x, e.y, e.r, 0, 6.28); cx.fill();
   }
+  // lightsticks: se mecen a los lados y una ola de brillo recorre al público
+  cx.globalCompositeOperation = "lighter";
+  for (const l of luces) {
+    const lado = l.r * 3.4, ola = 0.55 + 0.45 * Math.sin(l.x * 0.006 - t * 0.0011);
+    cx.globalAlpha = l.a * ola;
+    cx.drawImage(LUZ[l.s], l.x + Math.sin(t * l.v + l.f) * l.r * 0.9 - lado / 2, l.y + Math.cos(t * l.v * 1.3 + l.f) * l.r * 0.25 - lado / 2, lado, lado);
+  }
+  cx.globalCompositeOperation = "source-over";
   for (const c of copos) {
     c.y += c.v; c.f += 0.012; c.x += Math.sin(c.f) * 0.35 * c.v;
     if (c.y > H + 5) { c.y = -5; c.x = Math.random() * W; }
