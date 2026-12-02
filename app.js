@@ -251,3 +251,29 @@ addEventListener("resize", medir); medir();
   cx.globalAlpha = 1;
   requestAnimationFrame(cielo);
 })(0);
+
+// ---------- intro: se abre la casita y se entra al calendario (una vez por visita) ----------
+(function () {
+  const intro = $("#intro");
+  let vista = false;
+  try { vista = !!sessionStorage.getItem("intro"); } catch {}
+  if (vista || !window.gsap) return intro.remove();
+  document.body.style.overflow = "hidden";
+  intro.addEventListener("click", () => {
+    $(".intro-h").style.animation = "none";
+    gsap.timeline({
+      onComplete() {
+        intro.remove();
+        document.body.style.overflow = "";
+        try { sessionStorage.setItem("intro", "1"); } catch {}
+      },
+    })
+      .to(".intro-h", { opacity: 0, duration: 0.3 })
+      .to(".hoja.izq", { rotationY: -118, duration: 1.6, ease: "power2.inOut" }, 0.1)
+      .to(".hoja.der", { rotationY: 118, duration: 1.6, ease: "power2.inOut" }, 0.1)
+      .to(".luz", { opacity: 1, scale: 1.7, duration: 1.5, ease: "power2.out" }, 0.4)
+      .to(".intro-t", { opacity: 0, y: -20, duration: 0.5 }, 1.6)
+      .to(".casa", { scale: 11, duration: 1.3, ease: "power3.in", transformOrigin: "50% 72%" }, 1.7)
+      .to(intro, { opacity: 0, duration: 0.6 }, 2.5);
+  }, { once: true });
+})();
