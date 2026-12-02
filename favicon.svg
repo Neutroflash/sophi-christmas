@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="g" cx=".38" cy=".32" r=".8">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".45" stop-color="#d9c8ff"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </radialGradient>
+    <radialGradient id="h" cx=".5" cy=".5" r=".5">
+      <stop offset=".55" stop-color="#a78bfa" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#12082e"/>
+  <circle cx="32" cy="24" r="23" fill="url(#h)"/>
+  <rect x="26.5" y="38" width="11" height="21" rx="4.5" fill="#1f1a2b" stroke="#6d5aa8" stroke-width="1.5"/>
+  <rect x="24" y="35" width="16" height="6" rx="3" fill="#3a3152" stroke="#8f7fc4" stroke-width="1.2"/>
+  <circle cx="32" cy="23" r="16" fill="url(#g)" stroke="#f3ecff" stroke-width="1.6"/>
+  <path d="M32 31c-6-4.2-8.6-7-8.6-10.4a4.5 4.5 0 0 1 8.6-1.9 4.5 4.5 0 0 1 8.600 1.900c0 3.400-2.600 6.200-8.600 10.400z" fill="#7c3aed" opacity=".85"/>
+  <path d="M22.500 15.500a11.500 11.500 0 0 1 7-5" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" opacity=".9"/>
+</svg>
