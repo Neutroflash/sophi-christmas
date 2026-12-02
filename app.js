@@ -1,0 +1,251 @@
+// Lógica del calendario. El contenido se edita en dias.js
+const $ = (s) => document.querySelector(s);
+const ICONO = { mensaje: "heart", foto: "camera", video: "clapperboard", cancion: "music", cupon: "ticket", carta: "mail" };
+const iconos = () => window.lucide && lucide.createIcons();
+const dos = (n) => String(n).padStart(2, "0");
+
+// Modo prueba: ?preview abre todo, pero SOLO en tu computadora (localhost). Publicado no funciona.
+const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
+const PREVIEW = LOCAL && new URLSearchParams(location.search).has("preview");
+
+$("#titulo").textContent = `Para ${CONFIG.nombre}`;
+document.title = `Para ${CONFIG.nombre} 💜`;
+
+// ---------- fechas y estado ----------
+// Cada puerta se desbloquea a las 00:00 de su día y queda libre de ahí en adelante.
+const fechaDe = (n) => new Date(CONFIG.anio, 11, n);
+const desbloqueado = (n) => PREVIEW || new Date() >= fechaDe(n);
+const esHoy = (n) => { const h = new Date(); return h.getFullYear() === CONFIG.anio && h.getMonth() === 11 && h.getDate() === n; };
+const tipoDe = (d) => (d.video ? "video" : d.tipo);
+
+// en modo prueba se guarda aparte, para no marcar puertas como abiertas en el calendario real
+const CLAVE = PREVIEW ? "abiertas-prueba" : "abiertas";
+function leerAbiertas() {
+  try { return JSON.parse(localStorage.getItem(CLAVE) || "[]"); } catch { return []; }
+}
+function guardarAbierta(n) {
+  const a = leerAbiertas();
+  if (a.includes(n)) return false;
+  a.push(n);
+  try { localStorage.setItem(CLAVE, JSON.stringify(a)); } catch {}
+  return true;
+}
+
+// ---------- puertas ----------
+let firma = "";
+function pintar(animar) {
+  const abiertas = leerAbiertas();
+  $("#grid").innerHTML = DIAS.map((d, i) => {
+    const n = i + 1;
+    const estado = !desbloqueado(n) ? "bloqueada" : abiertas.includes(n) ? "abierta" : "disponible";
+    const icono = estado === "bloqueada" ? "lock" : estado === "abierta" ? ICONO[tipoDe(d)] : "sparkles";
+    const mini = estado === "abierta" && d.foto ? ` con-foto" style="--mini:url('${d.foto}')` : "";
+    return `<button class="puerta ${estado}${mini}" data-n="${n}" aria-label="Día ${n}">
+      ${esHoy(n) ? '<span class="hoy">HOY</span>' : ""}
+      <span class="mes">DIC</span><span class="num">${n}</span>
+      <span class="marca"><i data-lucide="${icono}"></i></span></button>`;
+  }).join("");
+  iconos();
+  const hechas = abiertas.filter((n) => n <= DIAS.length && desbloqueado(n)).length;
+  $("#barra").style.width = (hechas / DIAS.length) * 100 + "%";
+  $("#progreso").textContent = `${hechas} de ${DIAS.length} puertas abiertas`;
+  firma = DIAS.map((_, i) => +desbloqueado(i + 1)).join("");
+  if (animar && window.gsap)
+    gsap.from(".puerta", { y: 26, opacity: 0, duration: 0.6, stagger: 0.028, ease: "power3.out", clearProps: "all" });
+}
+pintar(true);
+if (window.gsap) gsap.from("header > *", { y: 18, opacity: 0, duration: 0.8, stagger: 0.09, ease: "power3.out", clearProps: "all" });
+
+// si llega la medianoche con la página abierta, la puerta nueva se desbloquea sola
+setInterval(() => {
+  if (DIAS.map((_, i) => +desbloqueado(i + 1)).join("") !== firma) pintar(false);
+}, 20000);
+
+$("#grid").addEventListener("click", (e) => {
+  const b = e.target.closest(".puerta");
+  if (!b) return;
+  const n = +b.dataset.n;
+  if (!desbloqueado(n)) {
+    b.classList.add("tiembla");
+    setTimeout(() => b.classList.remove("tiembla"), 450);
+    return aviso(`Esta puerta se abre el ${n} de diciembre`);
+  }
+  const primera = guardarAbierta(n);
+  abrir(n, primera);
+  pintar(false);
+});
+
+function aviso(t) {
+  const a = $("#aviso");
+  a.textContent = t;
+  a.classList.add("on");
+  clearTimeout(aviso.t);
+  aviso.t = setTimeout(() => a.classList.remove("on"), 2400);
+}
+
+// ---------- cuenta regresiva ----------
+function cuenta() {
+  const ms = new Date(CONFIG.anio, 11, 25) - new Date();
+  if (ms <= 0) {
+    $("#bloque-cuenta").innerHTML = '<p class="cuenta-pie" style="margin-top:22px">✦ ¡Feliz Navidad! ✦</p>';
+    return clearInterval(cuenta.t);
+  }
+  const s = Math.floor(ms / 1000);
+  $("#cd").textContent = dos(Math.floor(s / 86400));
+  $("#ch").textContent = dos(Math.floor(s / 3600) % 24);
+  $("#cm").textContent = dos(Math.floor(s / 60) % 60);
+  $("#cs").textContent = dos(s % 60);
+}
+cuenta.t = setInterval(cuenta, 1000);
+cuenta();
+
+// ---------- tarjeta ----------
+function cuerpo(d) {
+  const credito = d.credito ? `<p class="credito">${d.credito}</p>` : "";
+  if (d.video)
+    return `<div class="c-img"><video src="${d.video}" controls playsinline loop preload="metadata"></video></div>
+      <p class="leyenda">${d.texto || ""}</p>${credito}`;
+  if (d.tipo === "foto")
+    return `<div class="c-img" style="--img:url('${d.foto}')"><img src="${d.foto}" alt="" draggable="false"
+      onerror="this.parentNode.textContent='Falta ${d.foto}'"></div><p class="leyenda">${d.texto || ""}</p>${credito}`;
+  if (d.tipo === "cancion") {
+    const c = CANCIONES[d.cancion];
+    return `<div class="c-centro"><div class="disco"></div><h2>${c.titulo}</h2><p class="artista">${c.artista}</p>
+      <p class="leyenda">${d.texto || ""}</p>
+      <button class="play" data-c="${d.cancion}"><i data-lucide="play"></i> Reproducir</button></div>`;
+  }
+  if (d.tipo === "cupon")
+    return `<div class="c-centro"><div class="vale"><small>VALE POR</small><h2>${d.titulo}</h2></div>
+      <p class="leyenda">${d.texto || ""}</p><p class="firma">Canjeable con ${CONFIG.de}</p></div>`;
+  if (d.tipo === "carta")
+    return `<div class="carta"><h2>${d.titulo}</h2>${d.parrafos.map((p) => `<p>${p}</p>`).join("")}</div>`;
+  return `<div class="c-centro"><span class="adorno"><i data-lucide="heart"></i></span><h2>${d.titulo || ""}</h2>
+    <span class="raya"></span><p>${d.texto || ""}</p></div>`;
+}
+
+const tarjeta = $("#tarjeta");
+function abrir(n, primera) {
+  const d = DIAS[n - 1], tipo = tipoDe(d);
+  tarjeta.className = "tarjeta t-" + tipo;
+  $("#contenido").innerHTML =
+    `<div class="c-top"><span>DÍA ${dos(n)}</span><i data-lucide="${ICONO[tipo]}"></i></div>${cuerpo(d)}` +
+    `<div class="pie"><span>✦</span><span>${CONFIG.nombre.toUpperCase()} · ${CONFIG.anio}</span><span>✦</span></div>`;
+  iconos();
+  $("#modal").classList.add("on");
+  if (window.gsap) {
+    gsap.fromTo("#modal", { opacity: 0 }, { opacity: 1, duration: 0.3 });
+    gsap.fromTo("#marco", { rotationY: -160, scale: 0.45, opacity: 0 },
+      { rotationY: 0, scale: 1, opacity: 1, duration: 0.95, ease: "back.out(1.3)" });
+  }
+  if (primera) setTimeout(() => fiesta(n === DIAS.length), 450);
+}
+function cerrar() {
+  $("#modal").classList.remove("on");
+  $("#contenido").innerHTML = ""; // detiene el video si estaba sonando
+}
+$("#cerrar").onclick = cerrar;
+$("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") cerrar(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
+$("#contenido").addEventListener("click", (e) => {
+  const b = e.target.closest(".play");
+  if (b) tocar(b.dataset.c);
+});
+
+function fiesta(grande) {
+  if (!window.confetti) return;
+  const colors = ["#9d7bff", "#7c4dff", "#e6bf6e", "#ffffff"];
+  confetti({ particleCount: grande ? 160 : 70, spread: 80, startVelocity: 38, origin: { y: 0.6 }, colors, scalar: 0.9 });
+  if (grande) {
+    let k = 0;
+    const t = setInterval(() => {
+      confetti({ particleCount: 50, angle: 60, spread: 60, origin: { x: 0, y: 0.7 }, colors });
+      confetti({ particleCount: 50, angle: 120, spread: 60, origin: { x: 1, y: 0.7 }, colors });
+      if (++k > 5) clearInterval(t);
+    }, 450);
+  }
+}
+
+// efecto holográfico: sigue al dedo/ratón con suavizado; si nadie la toca, se mueve sola
+let tocando = false;
+const obj = { x: 0.5, y: 0.5 }, act = { x: 0.5, y: 0.5 };
+tarjeta.addEventListener("pointermove", (e) => {
+  const r = tarjeta.getBoundingClientRect();
+  tocando = true;
+  obj.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+  obj.y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+});
+["pointerleave", "pointerup", "pointercancel"].forEach((ev) => tarjeta.addEventListener(ev, () => (tocando = false)));
+(function mover(t) {
+  if ($("#modal").classList.contains("on")) {
+    if (!tocando) { obj.x = 0.5 + 0.36 * Math.sin(t / 1500); obj.y = 0.5 + 0.36 * Math.cos(t / 2100); }
+    act.x += (obj.x - act.x) * 0.12;
+    act.y += (obj.y - act.y) * 0.12;
+    const fuerza = tarjeta.classList.contains("t-carta") || tarjeta.classList.contains("t-video") ? 10 : 24;
+    tarjeta.style.setProperty("--mx", act.x * 100 + "%");
+    tarjeta.style.setProperty("--my", act.y * 100 + "%");
+    tarjeta.style.setProperty("--rx", (0.5 - act.y) * fuerza + "deg");
+    tarjeta.style.setProperty("--ry", (act.x - 0.5) * fuerza + "deg");
+  }
+  requestAnimationFrame(mover);
+})(0);
+
+// ---------- música (reproductor oficial de YouTube) ----------
+const claves = Object.keys(CANCIONES);
+$("#lista").innerHTML = claves
+  .map((k) => `<li><button data-c="${k}">${CANCIONES[k].titulo}<span>${CANCIONES[k].artista}</span></button></li>`)
+  .join("");
+
+function tocar(k) {
+  // la canción elegida primero y luego el resto, en bucle
+  const i = claves.indexOf(k);
+  const orden = [...claves.slice(i), ...claves.slice(0, i)].map((c) => CANCIONES[c].yt);
+  $("#player").innerHTML =
+    `<iframe src="https://www.youtube.com/embed/${orden[0]}?autoplay=1&loop=1&playsinline=1&playlist=${orden.join(",")}"
+      allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  document.querySelectorAll("#lista button").forEach((b) => b.classList.toggle("activa", b.dataset.c === k));
+  $("#musica").classList.remove("oculto");
+  $("#fab").classList.add("sonando");
+}
+$("#lista").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (b) tocar(b.dataset.c);
+});
+$("#fab").onclick = () => {
+  if (!$("#player").firstChild) return tocar(claves[0]);
+  $("#musica").classList.toggle("oculto");
+};
+iconos();
+
+// ---------- estrellas y nieve ----------
+const cv = $("#nieve"), cx = cv.getContext("2d");
+let W, H, copos = [], estrellas = [];
+function medir() {
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * dpr; cv.height = H * dpr;
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  estrellas = Array.from({ length: Math.min(160, W / 5) }, () => ({
+    x: Math.random() * W, y: Math.random() * H * 0.8, r: Math.random() * 1.1 + 0.3, f: Math.random() * 6.28, v: Math.random() * 0.0016 + 0.0005,
+  }));
+  copos = Array.from({ length: Math.min(110, W / 8) }, () => {
+    const z = Math.random(); // profundidad: los cercanos son más grandes y rápidos
+    return { x: Math.random() * W, y: Math.random() * H, r: 0.7 + z * 2.6, v: 0.25 + z * 0.9, f: Math.random() * 6.28, a: 0.35 + z * 0.55 };
+  });
+}
+addEventListener("resize", medir); medir();
+(function cielo(t) {
+  cx.clearRect(0, 0, W, H);
+  for (const e of estrellas) {
+    cx.globalAlpha = 0.35 + 0.55 * Math.abs(Math.sin(e.f + t * e.v));
+    cx.fillStyle = "#fff";
+    cx.beginPath(); cx.arc(e.x, e.y, e.r, 0, 6.28); cx.fill();
+  }
+  for (const c of copos) {
+    c.y += c.v; c.f += 0.012; c.x += Math.sin(c.f) * 0.35 * c.v;
+    if (c.y > H + 5) { c.y = -5; c.x = Math.random() * W; }
+    cx.globalAlpha = c.a;
+    cx.beginPath(); cx.arc(c.x, c.y, c.r, 0, 6.28); cx.fill();
+  }
+  cx.globalAlpha = 1;
+  requestAnimationFrame(cielo);
+})(0);

@@ -1,0 +1,53 @@
+// ============================================================
+//  AQUÍ SE EDITA TODO EL CONTENIDO DEL CALENDARIO
+// ============================================================
+
+const CONFIG = {
+  nombre: "Sophi",         // cómo aparece en el título
+  de: "Miguel, tu amorcito", // quién firma los cupones
+  anio: 2026,
+};
+
+// Canciones: "yt" es el ID del video de YouTube (lo que va después de watch?v=)
+const CANCIONES = {
+  likecrazy:    { titulo: "Like Crazy",        artista: "Jimin", yt: "nOI67IDlNMQ" },
+  houseofcards: { titulo: "House of Cards",    artista: "BTS",   yt: "SCB3ZlRJSIs" },
+  wings:        { titulo: "Interlude : Wings", artista: "BTS",   yt: "FeSmZ3HcqXQ" },
+  bodytobody:   { titulo: "Body to Body",      artista: "BTS",   yt: "TB56opxPDy8" },
+  intothesun:   { titulo: "Into the Sun",      artista: "BTS",   yt: "AT-ICjzbYNM" },
+};
+
+// Un elemento por día, en orden (el primero es el 1 de diciembre).
+// Tipos: "mensaje" | "foto" (con foto: o video:) | "cancion" | "cupon" | "carta" (con parrafos: [...])
+const DIAS = [
+  /* 1 */ { tipo: "mensaje", titulo: "Empieza la cuenta", texto: "24 días, 24 puertitas. Cada una es un pedacito de lo mucho que te quiero. Abre una por día… sin trampas 💜" },
+  /* 2 */ { tipo: "foto", foto: "fotos/foto1.webp", texto: "Una de nuestras primeras salidas." },
+  /* 3 */ { tipo: "cancion", cancion: "likecrazy", texto: "Esta canción fue de las primeras con las que entré a tu mundo. Desde ahí me siento like crazy." },
+  /* 4 */ { tipo: "mensaje", titulo: "Razón #1", texto: "Desde que te conocí nunca puedo dejar de pensar en ti. Alegras todas mis mañanas y mis días." },
+  /* 5 */ { tipo: "foto", foto: "fotos/foto2.webp", texto: "Nuestro primer concierto, y el Chimmy que hizo de mí para que te acompañara cuando me quedé afuera." },
+  /* 6 */ { tipo: "cupon", titulo: "Un postre en 7 Sopas", texto: "El que tú elijas." },
+  /* 7 */ { tipo: "mensaje", titulo: "Razón #2", texto: "Siempre me motivas en mis peores momentos, me levantas el ánimo cuando me siento mal y me das el amor que necesito siempre." },
+  /* 8 */ { tipo: "cancion", cancion: "houseofcards", texto: "Esta canción me recuerda a cuando estamos solos…" },
+  /* 9 */ { tipo: "foto", foto: "fotos/foto3.webp", texto: "Nuestra primera salida en familia.", credito: "Foto: Valeria" },
+  /* 10 */ { tipo: "mensaje", titulo: "Razón #3", texto: "Siempre puedo ser yo contigo. Disfrutamos mucho haciendo cualquier cosa juntos." },
+  /* 11 */ { tipo: "cupon", titulo: "Noche de película", texto: "Tú eliges la película y los snacks. Yo no opino." },
+  /* 12 */ { tipo: "foto", foto: "fotos/foto4.webp", texto: "Mitad del camino. Nuestra primera salida a Lima &lt;3" },
+  /* 13 */ { tipo: "cancion", cancion: "wings", texto: "Mientras estabas adentro del estadio, quería tener alas para estar contigo dentro, abrazarte mucho y besarte mientras sonaba Wings." },
+  /* 14 */ { tipo: "foto", foto: "fotos/foto5.webp", texto: "Intento de hacer los memes de Instagram. Me haces feliz siempre." },
+  /* 15 */ { tipo: "cupon", titulo: "Un picnic en el campo", texto: "Solos tú y yo." },
+  /* 16 */ { tipo: "foto", foto: "fotos/foto6.webp", texto: "Nunca olvidaré este día: llegamos cansados del Parque de las Aguas." },
+  /* 17 */ { tipo: "foto", video: "fotos/video1.mp4", texto: "Dale play ▶" },
+  /* 18 */ { tipo: "cancion", cancion: "bodytobody", texto: "Esta canción me hizo llorar pensando en ti mientras la escuchaba afuera del concierto T-T" },
+  /* 19 */ { tipo: "cupon", titulo: "Un pollo a la brasa", texto: "Invitado por mí." },
+  /* 20 */ { tipo: "foto", foto: "fotos/foto7.webp", texto: "Jugando juntos y, obviamente, ganando." },
+  /* 21 */ { tipo: "foto", foto: "fotos/foto8.webp", texto: "Una de mis fotos favoritas. Eres mi lugar seguro y favorito." },
+  /* 22 */ { tipo: "cancion", cancion: "intothesun", texto: "Poco a poco llegando y asomándonos a la Nochebuena." },
+  /* 23 */ { tipo: "foto", foto: "fotos/foto9.jpg", texto: "Mañana es el gran día…" },
+  /* 24 */ { tipo: "carta", titulo: "Feliz Navidad, Sophi", parrafos: [
+    "¿Sabes? Este día del año casi ni lo celebraba antes. Era un día muy común para mí y, pues, la pasaba muy solo.",
+    "Desde que te conocí soy feliz cada día y amo mucho estar a tu lado, sintiendo todo de ti.",
+    "En esta Navidad lo único que pido como regalo es estar siempre a tu lado, viviendo lo bonito que sentimos, amándonos cada día más, viviendo mucho más.",
+    "Lo único que pido de regalo de Navidad es estar siempre a tu lado, porque nunca amé ni volveré a amar a alguien como tú.",
+    "Te amo, Sophi.",
+  ] },
+];
