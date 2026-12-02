@@ -99,7 +99,7 @@ if (PREVIEW) {
     MODO PRUEBA: todo desbloqueado, solo en tu computadora ·
     <a href="./?real" style="color:inherit">ver como Sophi</a> ·
     <a href="#" id="reiniciar" style="color:inherit">vaciar el álbum (volver a sellar los sobres)</a></div>`);
-  $("#reiniciar").onclick = (e) => { e.preventDefault(); try { localStorage.removeItem("abiertas-prueba"); localStorage.removeItem("canjeados-prueba"); } catch {} location.reload(); };
+  $("#reiniciar").onclick = (e) => { e.preventDefault(); try { ["abiertas-prueba", "canjeados-prueba", "final-visto-prueba"].forEach((k) => localStorage.removeItem(k)); } catch {} location.reload(); };
 }
 document.title = `Para ${CONFIG.nombre} 💜`;
 
@@ -143,6 +143,7 @@ function pintar(animar) {
   $("#barra").style.width = (hechas / DIAS.length) * 100 + "%";
   $("#progreso").textContent = `Llevas ${hechas} de ${DIAS.length} en tu colección`;
   $("#album-cuenta").textContent = `${dos(hechas)} / ${DIAS.length}`;
+  $("#ver-final").hidden = !abiertas.includes(DIAS.length); // aparece cuando ya abrió el día 24
   firma = DIAS.map((_, i) => +desbloqueado(i + 1)).join("");
   if (animar && window.gsap)
     gsap.from(".puerta", { y: 26, opacity: 0, duration: 0.6, stagger: 0.028, ease: "power3.out", clearProps: "transform,opacity" });
@@ -284,6 +285,7 @@ function abrir(n, primera, viendo, sinAnim) {
     const lado = Math.max(90, Math.min(tarjeta.clientWidth * parseFloat(d.fondoEscala) / 100, tope));
     tarjeta.style.backgroundSize = `100% 100%, ${lado}px auto`;
   }
+  if (viendo && tipo === "carta") cartaLeida = true;
   giroBase = null; // la inclinación "neutra" es como tenga el celular al abrir la tarjeta
   if (window.gsap && !viendo && !sinAnim) {
     gsap.set("#marco", { yPercent: 0 });
@@ -323,7 +325,44 @@ function mostrarSobre(n) {
       .call(() => { enSobre = false; if (n === DIAS.length) Sonido.final(); else Sonido.abrir(); fiesta(n === DIAS.length); }, null, 1.3);
   };
 }
+// ---------- final: al cerrar la carta del último día aparece la colección completa ----------
+const CLAVE_F = PREVIEW ? "final-visto-prueba" : "final-visto";
+let cartaLeida = false;
+function mostrarFinal() {
+  const ab = leerAbiertas(), carta = DIAS[DIAS.length - 1], total = DIAS.length;
+  const n = ab.filter((k) => k <= total).length;
+  $("#f-tit").textContent = n === total ? "Colección completa" : "Tu colección";
+  $("#f-sub").textContent = n === total ? `${total} días · ${total} photocards` : `${n} de ${total} photocards · te faltan ${total - n} sobres por abrir`;
+  $("#f-grid").innerHTML = DIAS.map((d, i) => {
+    const k = i + 1, img = d.foto || d.fondo;
+    return ab.includes(k)
+      ? `<div class="fc" style="${img ? `background-image:url('${img}');` : ""}--g:${(((k * 37) % 7) - 3) * 0.9}deg"><b>${dos(k)}</b></div>`
+      : `<div class="fc sellada">${k}</div>`; // las que no abrió siguen selladas, sin revelar nada
+  }).join("");
+  $("#f-h3").textContent = carta.titulo || "";
+  $("#f-p").textContent = (carta.parrafos || []).slice(-1)[0] || ""; // la última línea de tu carta
+  const f = $("#final");
+  f.classList.add("on");
+  f.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  try { localStorage.setItem(CLAVE_F, "1"); } catch {}
+  Sonido.final();
+  if (window.gsap) {
+    gsap.fromTo(f, { opacity: 0 }, { opacity: 1, duration: 0.5 });
+    gsap.from(".fc", { scale: 0, opacity: 0, rotation: -20, duration: 0.5, stagger: 0.07, ease: "back.out(1.7)", delay: 0.4 });
+    gsap.from(".f-cierre > *, #final-cerrar", { y: 20, opacity: 0, duration: 0.6, stagger: 0.15, delay: 0.5 + total * 0.07 });
+  }
+  setTimeout(() => fiesta(true), 500 + total * 70);
+}
+$("#final-cerrar").onclick = () => { $("#final").classList.remove("on"); document.body.style.overflow = ""; Sonido.cerrar(); };
+$("#ver-final").onclick = mostrarFinal;
 function cerrar() {
+  // si acaba de leer la carta del último día por primera vez, al cerrarla se muestra el final
+  let yaVisto = true;
+  try { yaVisto = !!localStorage.getItem(CLAVE_F); } catch {}
+  const tocaFinal = $("#modal").classList.contains("on") && diaAbierto === DIAS.length && cartaLeida && !yaVisto;
+  cartaLeida = false;
+  if (tocaFinal) setTimeout(mostrarFinal, 350);
   if (lineaSobre) { lineaSobre.kill(); lineaSobre = null; }
   $("#sobre").classList.remove("on");
   enSobre = false;
