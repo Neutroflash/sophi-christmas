@@ -239,6 +239,16 @@ function abrir(n, primera, viendo) {
   if (fin) tocarFinal();
   iconos();
   $("#modal").classList.add("on");
+  if (d.fondo && d.fondoArriba && !d.fondoEscala) {
+    // portada a todo el ancho arriba; se funde con el fondo oscuro justo antes del título, sea corto o largo el texto
+    const h2 = $("#contenido h2"), W = tarjeta.clientWidth;
+    if (h2) {
+      const sube = (d.fondoSube || 0) * W;
+      if (sube) tarjeta.style.backgroundPosition = `0 0, 50% ${-Math.round(sube)}px`;
+      const fin = Math.min(h2.offsetTop + 6, W - sube), ini = Math.max(fin - 84, W * 0.2);
+      tarjeta.style.backgroundImage = `linear-gradient(180deg,#0b062099 0px,#0b062000 ${Math.round(W * 0.16)}px,#0b062000 ${Math.round(ini)}px,#0b0620 ${Math.round(fin)}px),url('${d.fondo}')`;
+    }
+  }
   if (d.fondo && d.fondoEscala) {
     // (se mide con la tarjeta ya visible) la imagen ocupa como mucho fondoEscala del ancho, y nunca baja hasta el título
     const h2 = $("#contenido h2"), tope = h2 ? h2.offsetTop - 44 : Infinity;

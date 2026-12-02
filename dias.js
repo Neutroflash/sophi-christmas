@@ -28,6 +28,7 @@ const CANCIONES = {
 // Con llenar: true una foto muy angosta llena el marco (se recorta arriba y abajo; foco: "50% 45%" elige la altura).
 // Con fondoPos: "88% 50%" se elige qué parte del fondo queda a la vista (0% = izquierda, 100% = derecha).
 // Con fondoEscala: "74%" (junto a fondoArriba) la imagen se achica para dejar más sitio al texto; textoChico: true achica el texto.
+// Con fondoSube: 0.12 (junto a fondoArriba) la portada sube un 12% del ancho, recortando su borde de arriba.
 // Con textoArriba: true el texto va en la parte de arriba de la tarjeta (cuando lo importante de la foto está abajo).
 // Con holoSuave: true el holograma de esa tarjeta es más suave (para fotos de ustedes).
 // Con fondoArriba: true la imagen se ve entera en la parte de arriba (útil para imágenes cuadradas, como portadas).
@@ -45,16 +46,16 @@ const DIAS = [
   /* 10 */ { tipo: "mensaje", fondo: "fotos/fondo10.webp", fondoPos: "88% 50%", holoSuave: true, titulo: "Razón #3", texto: "Siempre puedo ser yo contigo. Disfrutamos mucho haciendo cualquier cosa juntos." },
   /* 11 */ { tipo: "cupon", fondo: "fotos/fondo11.jpg", fondoPos: "50% 85%", titulo: "Noche de película", texto: "Tú eliges la película y los snacks. Yo no opino." },
   /* 12 */ { tipo: "foto", foto: "fotos/foto4.webp", foco: "100% 50%", texto: "Mitad del camino. Nuestra primera salida a Lima &lt;3" },
-  /* 13 */ { tipo: "cancion", fondo: "fotos/fondo13.jpg", fondoArriba: true, fondoEscala: "74%", textoChico: true, cancion: "wings", texto: "Mientras estabas adentro del estadio, quería tener alas para estar contigo dentro, abrazarte mucho y besarte mientras sonaba Wings." },
+  /* 13 */ { tipo: "cancion", fondo: "fotos/fondo13.jpg", fondoArriba: true, fondoSube: 0.12, textoChico: true, cancion: "wings", texto: "Mientras estabas adentro del estadio, quería tener alas para estar contigo dentro, abrazarte mucho y besarte mientras sonaba Wings." },
   /* 14 */ { tipo: "foto", foto: "fotos/foto5.webp", foco: "55% 50%", texto: "Intento de hacer los memes de Instagram. Me haces feliz siempre." },
   /* 15 */ { tipo: "cupon", fondo: "fotos/fondo15.jpg", fondoPos: "50% 100%", textoArriba: true, titulo: "Un picnic en el campo", texto: "Solos tú y yo." },
   /* 16 */ { tipo: "foto", foto: "fotos/foto6.webp", foco: "60% 50%", texto: "Nunca olvidaré este día: llegamos cansados del Parque de las Aguas." },
   /* 17 */ { tipo: "foto", fondo: "fotos/fondo17.webp", video: "fotos/video1.mp4", texto: "Dale play ▶" },
-  /* 18 */ { tipo: "cancion", fondo: "fotos/fondo18.jpg", fondoArriba: true, fondoEscala: "84%", cancion: "bodytobody", texto: "Esta canción me hizo llorar pensando en ti mientras la escuchaba afuera del concierto T-T" },
+  /* 18 */ { tipo: "cancion", fondo: "fotos/fondo18.jpg", fondoArriba: true, cancion: "bodytobody", texto: "Esta canción me hizo llorar pensando en ti mientras la escuchaba afuera del concierto T-T" },
   /* 19 */ { tipo: "cupon", fondo: "fotos/fondo19.jpg", textoArriba: true, titulo: "Un pollo a la brasa", texto: "Invitado por mí." },
   /* 20 */ { tipo: "foto", foto: "fotos/foto7.webp", texto: "Jugando juntos y, obviamente, ganando." },
   /* 21 */ { tipo: "foto", foto: "fotos/foto8.webp", texto: "Una de mis fotos favoritas. Eres mi lugar seguro y favorito." },
-  /* 22 */ { tipo: "cancion", fondo: "fotos/fondo22.jpg", fondoArriba: true, fondoEscala: "84%", cancion: "intothesun", texto: "Poco a poco llegando y asomándonos a la Nochebuena." },
+  /* 22 */ { tipo: "cancion", fondo: "fotos/fondo22.jpg", fondoArriba: true, cancion: "intothesun", texto: "Poco a poco llegando y asomándonos a la Nochebuena." },
   /* 23 */ { tipo: "foto", foto: "fotos/foto9.jpg", texto: "Mañana es el gran día…" },
   /* 24 */ { tipo: "carta", fondo: "fotos/fondo24.webp", titulo: "Feliz Navidad, Sophi", parrafos: [
     "¿Sabes? Este día del año casi ni lo celebraba antes. Era un día muy común para mí y, pues, la pasaba muy solo.",
