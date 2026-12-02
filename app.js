@@ -184,7 +184,7 @@ cuenta();
 function cuerpo(d) {
   const credito = d.credito ? `<p class="credito">${d.credito}</p>` : "";
   if (d.video)
-    return `<div class="c-img"><video src="${d.video}" controls playsinline loop preload="metadata"></video></div>
+    return `<div class="c-img"><video src="${d.video}" controls playsinline loop preload="metadata" style="object-position:${d.foco || "50% 50%"}"></video></div>
       <p class="leyenda">${d.texto || ""}</p>${credito}`;
   if (d.tipo === "foto")
     return `<div class="c-img${d.llenar ? " llena" : ""}" style="--img:url('${d.foto}')"><img src="${d.foto}" alt="" draggable="false" style="object-position:${d.foco || "50% 50%"}" ${d.completa ? "" : `onload="fotoLista(this)"`}
