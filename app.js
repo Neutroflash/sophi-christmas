@@ -181,27 +181,29 @@ cuenta.t = setInterval(cuenta, 1000);
 cuenta();
 
 // ---------- tarjeta ----------
+// las descripciones cortas (hasta 70 letras) van en mayúsculas espaciadas; las largas, en texto normal para que se lean bien
+const ley = (d) => "leyenda" + ((d.texto || "").replace(/&\w+;/g, "x").length <= 70 ? " corta" : "");
 function cuerpo(d) {
   const credito = d.credito ? `<p class="credito">${d.credito}</p>` : "";
   // video con foto de fondo: primero se ve la foto a tarjeta completa con un botón; al tocarlo aparece el video
   if (d.video && d.fondo && !d.viendo)
-    return `<div class="c-centro"><p class="leyenda">${d.texto || ""}</p>
+    return `<div class="c-centro"><p class="${ley(d)}">${d.texto || ""}</p>
       <button class="play ver-video"><i data-lucide="play"></i> Ver video</button></div>`;
   if (d.video)
     return `<div class="c-img"><video src="${d.video}" ${d.viendo ? "autoplay" : ""} controls playsinline loop preload="metadata" style="object-position:${d.foco || "50% 50%"}"></video></div>
-      <p class="leyenda">${d.texto || ""}</p>${credito}`;
+      <p class="${ley(d)}">${d.texto || ""}</p>${credito}`;
   if (d.tipo === "foto")
     return `<div class="c-img${d.llenar ? " llena" : ""}" style="--img:url('${d.foto}')"><img src="${d.foto}" alt="" draggable="false" style="object-position:${d.foco || "50% 50%"}" ${d.completa ? "" : `onload="fotoLista(this)"`}
-      onerror="this.parentNode.textContent='Falta ${d.foto}'"></div><p class="leyenda">${d.texto || ""}</p>${credito}`;
+      onerror="this.parentNode.textContent='Falta ${d.foto}'"></div><p class="${ley(d)}">${d.texto || ""}</p>${credito}`;
   if (d.tipo === "cancion") {
     const c = CANCIONES[d.cancion];
     return `<div class="c-centro"><div class="disco"></div><h2>${c.titulo}</h2><p class="artista">${c.artista}</p>
-      <p class="leyenda">${d.texto || ""}</p>
+      <p class="${ley(d)}">${d.texto || ""}</p>
       <button class="play" data-c="${d.cancion}"><i data-lucide="play"></i> Reproducir</button></div>`;
   }
   if (d.tipo === "cupon")
     return `<div class="c-centro"><div class="vale"><small>VALE POR</small><h2>${d.titulo}</h2></div>
-      <p class="leyenda">${d.texto || ""}</p><p class="firma">Canjeable con ${CONFIG.de}</p></div>`;
+      <p class="${ley(d)}">${d.texto || ""}</p><p class="firma">Canjeable con ${CONFIG.de}</p></div>`;
   // carta con foto de fondo: primero la foto a tarjeta completa con un botón; al tocarlo aparece la carta sobre la foto oscurecida
   if (d.tipo === "carta" && d.fondo && !d.viendo)
     return `<div class="c-centro"><h2>${d.titulo}</h2>
