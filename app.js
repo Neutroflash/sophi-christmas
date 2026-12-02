@@ -612,7 +612,6 @@ addEventListener("resize", medir); medir();
       // se enciende el público y aparece el calendario detrás
       .call(() => { oceanoT = performance.now(); }, null, 0.5)
       .to(intro, { backgroundColor: "rgba(3,1,9,0)", duration: 1.1, ease: "power1.inOut" }, 0.7)
-      .to(".intro-t", { opacity: 0, y: -16, duration: 0.3 }, 0.62) // se va antes de que asome el título de la cabecera
       // el lightstick vuela a su lugar en el sello de la cabecera
       .to(stick, {
         duration: 0.85, ease: "power3.inOut",
