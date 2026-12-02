@@ -7,18 +7,17 @@
 <title>Calendario de Adviento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07041a; --ink:#f3ecff; --muted:#9a8cc0; --lila:#9d7bff; --rosa:#7c4dff; --oro:#e6bf6e; --oro2:#c9973f;
   --glass:#140b30; --linea:#3a2a6b; --solido:#1b0f40; --morado:#3b1f86;
-  /* La fuente de apple.com es San Francisco (SF Pro). No se puede copiar a otra web, pero en iPhone, iPad y Safari de Mac
-     es la fuente del sistema y se usa esa (ver @supports abajo); en el resto se usa Inter, que es muy parecida. */
-  --sf:Inter,"Helvetica Neue",Arial,sans-serif;
+  /* Títulos, subtítulos y números: Bowlby One (gruesa de titular). Textos normales: Plus Jakarta Sans. */
+  --display:"Bowlby One","Arial Black",Impact,sans-serif;
+  --sf:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;
   --serif:var(--sf); --sans:var(--sf);
-  --titulo:700 1em/1.12 var(--sf); --suave:normal;
+  --titulo:400 1em/1.16 var(--display); --suave:normal;
 }
-@supports (font:-apple-system-body){:root{--sf:-apple-system,"SF Pro Display","SF Pro Text",Inter,sans-serif}}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg)}
 body{font-family:var(--sans);font-weight:400;color:var(--ink);min-height:100dvh;padding:38px 16px 190px;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -43,13 +42,13 @@ main{position:relative;z-index:1;max-width:820px;margin:0 auto}
 /* ---------- cabecera ---------- */
 header{text-align:center;margin-bottom:30px}
 .mini{letter-spacing:.42em;font-size:.68rem;color:var(--oro);text-transform:uppercase;font-weight:500}
-h1{font:var(--titulo);font-variation-settings:var(--suave);font-size:clamp(2.9rem,12.5vw,5.2rem);letter-spacing:-.025em;margin:8px 0 6px;padding:.06em .12em .14em;
+h1{font:var(--titulo);font-variation-settings:var(--suave);font-size:clamp(2.1rem,9.6vw,4.4rem);letter-spacing:0;margin:8px 0 6px;padding:.06em .12em .14em;
   background:linear-gradient(100deg,#fff 5%,#d8c6ff 45%,#9d7bff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 4px 22px #7c4dff73)}
-.sub{font-family:var(--serif);font-style:italic;font-size:1.05rem;color:#cbbcf0}
+.sub{font-family:var(--display);font-weight:400;font-size:.82rem;line-height:1.5;letter-spacing:.02em;color:#cbbcf0}
 .cuenta{display:inline-flex;gap:10px;margin-top:22px}
 .cuenta div{min-width:64px;padding:10px 6px 8px;border-radius:14px;background:var(--glass);border:1px solid var(--linea)}
-.cuenta b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:650;line-height:1;font-variant-numeric:tabular-nums}
+.cuenta b{display:block;font-family:var(--display);font-size:1.4rem;font-weight:400;line-height:1;font-variant-numeric:tabular-nums}
 .cuenta span{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 .cuenta-pie{margin-top:10px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 .progreso{max-width:300px;margin:20px auto 0}
@@ -67,7 +66,7 @@ h1{font:var(--titulo);font-variation-settings:var(--suave);font-size:clamp(2.9re
   transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s;
 }
 .puerta .mes{font-size:.55rem;letter-spacing:.3em;color:var(--muted);font-weight:500}
-.puerta .num{font-family:var(--serif);font-weight:650;font-size:clamp(1.7rem,7.2vw,2.4rem);line-height:1}
+.puerta .num{font-family:var(--display);font-weight:400;font-size:clamp(1.45rem,6.2vw,2.05rem);line-height:1.05}
 .puerta .marca{font-size:.95rem;height:1em;color:var(--muted);display:flex}
 .puerta:hover{transform:translateY(-4px)}
 .puerta:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
@@ -152,7 +151,7 @@ footer{text-align:center;margin-top:34px;font-family:var(--serif);font-style:ita
 .c-img.horizontal img,.c-img.llena img{object-fit:cover}
 .c-img.horizontal~.leyenda{flex:1;display:flex;align-items:center;justify-content:center;font-size:1.05rem;padding:0 6px}
 .c-centro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:0;padding:0 4px}
-.contenido h2{font-family:var(--serif);font-weight:650;font-size:1.5rem;line-height:1.12;letter-spacing:-.01em;
+.contenido h2{font-family:var(--display);font-weight:400;font-size:1.22rem;line-height:1.22;letter-spacing:.005em;
   background:linear-gradient(180deg,#fff,var(--oro));-webkit-background-clip:text;background-clip:text;color:transparent}
 .contenido p{font-family:var(--serif);font-size:1rem;line-height:1.42;color:#ece2ff}
 .contenido .leyenda{font-style:italic}
@@ -173,9 +172,9 @@ footer{text-align:center;margin-top:34px;font-family:var(--serif);font-style:ita
 .vale small{display:block;letter-spacing:.4em;color:var(--oro);font-size:.62rem;margin-bottom:8px;font-weight:500}
 .firma{font-family:var(--sans)!important;font-size:.6rem!important;letter-spacing:.24em;text-transform:uppercase;color:#ffffff80!important}
 .carta{flex:1;min-height:0;overflow-y:auto;text-align:left;padding:2px 6px 6px;display:flex;flex-direction:column;gap:11px;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
-.carta h2{font:var(--titulo);font-variation-settings:var(--suave);font-size:1.6rem;text-align:center;padding:6px 4px 4px}
+.carta h2{font:var(--titulo);font-variation-settings:var(--suave);font-size:1.25rem;text-align:center;padding:6px 4px 4px}
 .carta p{font-size:.94rem;line-height:1.45}
-.carta p:last-child{font:var(--titulo);font-variation-settings:var(--suave);font-size:1.4rem;text-align:right;color:var(--oro);padding:4px 6px 2px}
+.carta p:last-child{font:var(--titulo);font-variation-settings:var(--suave);font-size:1.1rem;text-align:right;color:var(--oro);padding:4px 6px 2px}
 
 /* ---------- música ---------- */
 #fab{position:fixed;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:40;width:56px;height:56px;border-radius:50%;border:1px solid #a98bff;cursor:pointer;
@@ -203,7 +202,7 @@ footer{text-align:center;margin-top:34px;font-family:var(--serif);font-style:ita
 #intro{position:fixed;inset:0;z-index:80;width:100%;border:0;padding:16px;cursor:pointer;color:var(--ink);overflow:hidden;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   background:radial-gradient(circle at 50% 58%,#1c0e4a 0%,#0a0522 45%,#030109 85%)}
-.intro-t{font:var(--titulo);font-variation-settings:var(--suave);font-size:clamp(2.2rem,9.5vw,3.4rem);letter-spacing:-.02em;color:#e9dcff;text-shadow:0 4px 24px #7c4dff80}
+.intro-t{font:var(--titulo);font-variation-settings:var(--suave);font-size:clamp(1.9rem,8.4vw,3rem);letter-spacing:0;color:#e9dcff;text-shadow:0 4px 24px #7c4dff80}
 .intro-h{font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--oro);animation:late 1.8s ease-in-out infinite}
 @keyframes late{50%{opacity:.35}}
 .casa{position:relative;width:min(76vw,330px,50dvh);aspect-ratio:1;perspective:900px}
@@ -300,7 +299,7 @@ footer{text-align:center;margin-top:34px;font-family:var(--serif);font-style:ita
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="dias.js?v=35"></script>
-<script src="app.js?v=35"></script>
+<script src="dias.js?v=36"></script>
+<script src="app.js?v=36"></script>
 </body>
 </html>
