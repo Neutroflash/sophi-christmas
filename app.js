@@ -88,6 +88,7 @@ const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const PREVIEW = LOCAL && !new URLSearchParams(location.search).has("real"); // en local todo abierto; con ?real se ve como Sophi
 
 $("#titulo").textContent = CONFIG.nombre;
+$("#eco").textContent = CONFIG.nombre;
 if (PREVIEW) {
   document.body.insertAdjacentHTML("afterbegin", `<div style="position:fixed;top:0;left:0;right:0;z-index:70;background:#e6bf6e;color:#1b0f40;font:600 .74rem Inter,sans-serif;letter-spacing:.04em;text-align:center;padding:7px 10px">
     MODO PRUEBA: todo desbloqueado, solo en tu computadora ·
@@ -376,6 +377,8 @@ function fiesta(grande) {
 
 // efecto holográfico: sigue al dedo/ratón; en el celular, a la inclinación del teléfono; si no hay nada de eso, se mueve sola
 let tocando = false;
+let foilX = 0.5, foilAct = 0.5;
+addEventListener("pointermove", (e) => { foilX = e.clientX / innerWidth; });
 // --- giroscopio ---
 let giro = null, giroBase = null, giroPedido = false;
 function alGirar(e) {
@@ -417,6 +420,10 @@ tarjeta.addEventListener("pointermove", (e) => {
     tarjeta.style.setProperty("--rx", (0.5 - act.y) * fuerza + "deg");
     tarjeta.style.setProperty("--ry", (act.x - 0.5) * fuerza + "deg");
   }
+  // el foil del título se desliza solo, y además sigue al ratón o a la inclinación del celular
+  const guia = giro && performance.now() - giro.t < 600 ? giro.x : foilX;
+  foilAct += (guia - foilAct) * 0.08;
+  $("#titulo").style.backgroundPosition = `${-(t * 0.02 + foilAct * 260).toFixed(1)}px 0`;
   requestAnimationFrame(mover);
 })(0);
 
