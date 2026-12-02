@@ -42,7 +42,7 @@ const DIAS = [
   /* 8 */ { tipo: "cancion", fondo: "fotos/fondo8.jpg", fondoArriba: true, cancion: "houseofcards", texto: "Esta canción me recuerda a cuando estamos solos…" },
   /* 9 */ { tipo: "foto", foto: "fotos/foto3.webp", foco: "40% 50%", texto: "Nuestra primera salida en familia.", credito: "Foto: Valeria" },
   /* 10 */ { tipo: "mensaje", fondo: "fotos/fondo10.webp", fondoPos: "88% 50%", holoSuave: true, titulo: "Razón #3", texto: "Siempre puedo ser yo contigo. Disfrutamos mucho haciendo cualquier cosa juntos." },
-  /* 11 */ { tipo: "cupon", titulo: "Noche de película", texto: "Tú eliges la película y los snacks. Yo no opino." },
+  /* 11 */ { tipo: "cupon", fondo: "fotos/fondo11.jpg", fondoPos: "50% 85%", titulo: "Noche de película", texto: "Tú eliges la película y los snacks. Yo no opino." },
   /* 12 */ { tipo: "foto", foto: "fotos/foto4.webp", foco: "100% 50%", texto: "Mitad del camino. Nuestra primera salida a Lima &lt;3" },
   /* 13 */ { tipo: "cancion", cancion: "wings", texto: "Mientras estabas adentro del estadio, quería tener alas para estar contigo dentro, abrazarte mucho y besarte mientras sonaba Wings." },
   /* 14 */ { tipo: "foto", foto: "fotos/foto5.webp", foco: "55% 50%", texto: "Intento de hacer los memes de Instagram. Me haces feliz siempre." },
