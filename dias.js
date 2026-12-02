@@ -54,7 +54,7 @@ const DIAS = [
   /* 19 */ { tipo: "cupon", fondo: "fotos/fondo19.jpg", textoArriba: true, titulo: "Un pollo a la brasa", texto: "Invitado por mí." },
   /* 20 */ { tipo: "foto", foto: "fotos/foto7.webp", texto: "Jugando juntos y, obviamente, ganando." },
   /* 21 */ { tipo: "foto", foto: "fotos/foto8.webp", texto: "Una de mis fotos favoritas. Eres mi lugar seguro y favorito." },
-  /* 22 */ { tipo: "cancion", cancion: "intothesun", texto: "Poco a poco llegando y asomándonos a la Nochebuena." },
+  /* 22 */ { tipo: "cancion", fondo: "fotos/fondo22.jpg", fondoArriba: true, fondoEscala: "84%", cancion: "intothesun", texto: "Poco a poco llegando y asomándonos a la Nochebuena." },
   /* 23 */ { tipo: "foto", foto: "fotos/foto9.jpg", texto: "Mañana es el gran día…" },
   /* 24 */ { tipo: "carta", titulo: "Feliz Navidad, Sophi", parrafos: [
     "¿Sabes? Este día del año casi ni lo celebraba antes. Era un día muy común para mí y, pues, la pasaba muy solo.",
