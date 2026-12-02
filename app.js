@@ -205,10 +205,14 @@ function cuerpo(d) {
 const tarjeta = $("#tarjeta");
 function abrir(n, primera) {
   const d = DIAS[n - 1], tipo = tipoDe(d);
-  tarjeta.className = "tarjeta t-" + tipo;
+  tarjeta.className = "tarjeta t-" + tipo + (d.fondo ? " con-fondo" : "");
+  tarjeta.style.backgroundImage = d.fondo ? `linear-gradient(180deg,#0b062040 0%,#0b062026 40%,#0b0620f2 80%),url('${d.fondo}')` : "";
+  const fin = tipo === "carta" && CONFIG.cancionFinal;
   $("#contenido").innerHTML =
     `<div class="c-top"><span>DÍA ${dos(n)}</span><i data-lucide="${ICONO[tipo]}"></i></div>${cuerpo(d)}` +
-    `<div class="pie"><span>✦</span><span>${CONFIG.nombre.toUpperCase()} · ${CONFIG.anio}</span><span>✦</span></div>`;
+    (fin ? `<button class="chip">♪ ${fin.titulo} · ${fin.artista}</button>`
+      : `<div class="pie"><span>✦</span><span>${CONFIG.nombre.toUpperCase()} · ${CONFIG.anio}</span><span>✦</span></div>`);
+  if (fin) tocarFinal();
   iconos();
   $("#modal").classList.add("on");
   if (window.gsap) {
@@ -229,6 +233,7 @@ addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
 $("#contenido").addEventListener("click", (e) => {
   const b = e.target.closest(".play");
   if (b) tocar(b.dataset.c);
+  if (e.target.closest(".chip")) $("#musica").classList.toggle("oculto"); // muestra el reproductor por si no arrancó sola
 });
 
 function fiesta(grande) {
@@ -275,16 +280,25 @@ $("#lista").innerHTML = claves
   .map((k) => `<li><button data-c="${k}">${CANCIONES[k].titulo}<span>${CANCIONES[k].artista}</span></button></li>`)
   .join("");
 
+let sonandoAhora = null;
+function sonar(ids, clave, mostrar) {
+  $("#player").innerHTML =
+    `<iframe src="https://www.youtube.com/embed/${ids[0]}?autoplay=1&loop=1&playsinline=1&playlist=${ids.join(",")}"
+      allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  document.querySelectorAll("#lista button").forEach((b) => b.classList.toggle("activa", b.dataset.c === clave));
+  if (mostrar) $("#musica").classList.remove("oculto");
+  $("#fab").classList.add("sonando");
+  sonandoAhora = clave;
+}
 function tocar(k) {
   // la canción elegida primero y luego el resto, en bucle
   const i = claves.indexOf(k);
-  const orden = [...claves.slice(i), ...claves.slice(0, i)].map((c) => CANCIONES[c].yt);
-  $("#player").innerHTML =
-    `<iframe src="https://www.youtube.com/embed/${orden[0]}?autoplay=1&loop=1&playsinline=1&playlist=${orden.join(",")}"
-      allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
-  document.querySelectorAll("#lista button").forEach((b) => b.classList.toggle("activa", b.dataset.c === k));
-  $("#musica").classList.remove("oculto");
-  $("#fab").classList.add("sonando");
+  sonar([...claves.slice(i), ...claves.slice(0, i)].map((c) => CANCIONES[c].yt), k, true);
+}
+// canción de fondo de la carta final: empieza sola al abrirla, con el reproductor oculto
+function tocarFinal() {
+  const f = CONFIG.cancionFinal;
+  if (f && sonandoAhora !== "final") sonar([f.yt], "final", false);
 }
 $("#lista").addEventListener("click", (e) => {
   const b = e.target.closest("button");
