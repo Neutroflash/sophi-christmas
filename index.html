@@ -212,6 +212,27 @@ footer{text-align:center;margin-top:34px;font-family:var(--serif);font-style:ita
 .vale::before{left:-10px}.vale::after{right:-10px}
 .vale small{display:block;letter-spacing:.4em;color:var(--oro);font-size:.62rem;margin-bottom:8px;font-weight:500}
 .firma{font-family:var(--sans)!important;font-size:.6rem!important;letter-spacing:.24em;text-transform:uppercase;color:#ffffff80!important}
+/* vales con forma de entrada de concierto: cuerpo + talón con código de barras */
+.entrada{position:relative;width:100%;filter:drop-shadow(0 12px 22px #000b)}
+.e-cuerpo,.e-talon{background:#0f0730f7;border:1px solid #e6bf6e8c;border-radius:14px}
+.e-cuerpo{padding:13px 14px 11px;border-bottom:0}
+.e-talon{border-top:1.5px dashed #e6bf6ed9;padding:10px 12px 10px 14px;display:flex;align-items:center;gap:10px}
+.e-cuerpo small{display:block;font-family:var(--mono);letter-spacing:.28em;font-size:.54rem;color:var(--oro);margin-bottom:7px;font-weight:500}
+.entrada h2{font-size:1.28rem}
+.contenido .e-texto{font-size:.84rem;margin-top:5px;color:#d9cdf5}
+.e-datos{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid #ffffff24;text-align:left}
+.e-datos span{font-family:var(--display);font-weight:600;font-size:.8rem;line-height:1.2;color:#fff}
+.e-datos i{display:block;font-style:normal;font-family:var(--mono);font-weight:400;font-size:.48rem;letter-spacing:.2em;color:var(--muted);margin-bottom:2px}
+.e-codigo{flex:1;min-width:0;text-align:left}
+.barras{height:24px;opacity:.92;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 3px,#fff 3px 4px,transparent 4px 7px,#fff 7px 10px,transparent 10px 11px,#fff 11px 12px,transparent 12px 15px,#fff 15px 16px,transparent 16px 18px)}
+.e-codigo span{display:block;font-family:var(--mono);font-size:.47rem;letter-spacing:.12em;text-transform:uppercase;color:#ffffffa6;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.canjear{position:relative;z-index:5;flex:none;cursor:pointer;border:1px solid var(--oro);background:none;color:var(--oro);border-radius:99px;padding:8px 12px;
+  font-family:var(--mono);font-size:.56rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.canjear.seguro{background:var(--oro);color:#1b0f40}
+.entrada.canjeada .canjear{display:none}
+.sello{position:absolute;left:50%;top:42%;z-index:5;transform:translate(-50%,-50%) rotate(-11deg);pointer-events:none;white-space:nowrap;text-align:center;
+  border:3px solid var(--oro);color:var(--oro);background:#0f0730d9;border-radius:10px;padding:5px 14px 6px;font-family:var(--display);font-weight:700;font-size:1.45rem;letter-spacing:.05em;line-height:1.1}
+.sello small{display:block;font-family:var(--mono);font-weight:500;font-size:.5rem;letter-spacing:.22em;margin-top:3px}
 .carta{flex:1;min-height:0;overflow-y:auto;text-align:left;padding:2px 6px 6px;display:flex;flex-direction:column;gap:11px;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
 .carta h2{font:var(--titulo);font-variation-settings:var(--suave);font-size:1.55rem;letter-spacing:-.025em;text-align:center;padding:6px 4px 4px}
 .carta p{font-size:.94rem;line-height:1.45}
@@ -352,7 +373,7 @@ footer{text-align:center;margin-top:34px;font-family:var(--serif);font-style:ita
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="dias.js?v=43"></script>
-<script src="app.js?v=45"></script>
+<script src="dias.js?v=46"></script>
+<script src="app.js?v=47"></script>
 </body>
 </html>

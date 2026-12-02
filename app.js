@@ -56,6 +56,7 @@ const Sonido = (() => {
     },
     bloqueada() { nota(196, 0, 0.14, 0.14, "triangle"); nota(147, 0.11, 0.2, 0.14, "triangle"); },
     cerrar() { soplo(0, 0.28, 1500, 350, 0.05); },
+    sello() { nota(92, 0, 0.22, 0.24, "triangle"); soplo(0, 0.12, 900, 300, 0.11); },
     sobre() { soplo(0, 0.35, 300, 900, 0.07); nota(1318.5, 0.12, 0.5, 0.05); },
     rasgar() { soplo(0, 0.32, 3200, 700, 0.14); soplo(0.06, 0.22, 5000, 1800, 0.09); },
     toque() { nota(880, 0, 0.12, 0.06); },
@@ -92,7 +93,7 @@ if (PREVIEW) {
     MODO PRUEBA: todo desbloqueado, solo en tu computadora ·
     <a href="./?real" style="color:inherit">ver como Sophi</a> ·
     <a href="#" id="reiniciar" style="color:inherit">vaciar el álbum (volver a sellar los sobres)</a></div>`);
-  $("#reiniciar").onclick = (e) => { e.preventDefault(); try { localStorage.removeItem("abiertas-prueba"); } catch {} location.reload(); };
+  $("#reiniciar").onclick = (e) => { e.preventDefault(); try { localStorage.removeItem("abiertas-prueba"); localStorage.removeItem("canjeados-prueba"); } catch {} location.reload(); };
 }
 document.title = `Para ${CONFIG.nombre} 💜`;
 
@@ -193,6 +194,11 @@ cuenta();
 // ---------- tarjeta ----------
 // las descripciones cortas (hasta 70 letras) van en mayúsculas espaciadas; las largas, en texto normal para que se lean bien
 const ley = (d) => "leyenda" + ((d.texto || "").replace(/&\w+;/g, "x").length <= 70 ? " corta" : "");
+const CLAVE_C = PREVIEW ? "canjeados-prueba" : "canjeados";
+function leerCanjeados() {
+  try { return JSON.parse(localStorage.getItem(CLAVE_C) || "{}"); } catch { return {}; }
+}
+const selloHTML = (fecha) => `<div class="sello">CANJEADO<small>${fecha}</small></div>`;
 function cuerpo(d) {
   const credito = d.credito ? `<p class="credito">${d.credito}</p>` : "";
   // video con foto de fondo: primero se ve la foto a tarjeta completa con un botón; al tocarlo aparece el video
@@ -211,9 +217,16 @@ function cuerpo(d) {
       <p class="${ley(d)}">${d.texto || ""}</p>
       <button class="play" data-c="${d.cancion}"><i data-lucide="play"></i> Reproducir</button></div>`;
   }
-  if (d.tipo === "cupon")
-    return `<div class="c-centro"><div class="vale"><small>VALE POR</small><h2>${d.titulo}</h2></div>
-      <p class="${ley(d)}">${d.texto || ""}</p><p class="firma">Canjeable con ${CONFIG.de}</p></div>`;
+  if (d.tipo === "cupon") {
+    // el vale es una entrada de concierto; al canjearlo queda sellado (se guarda en este navegador)
+    const cj = leerCanjeados()[d.n];
+    return `<div class="c-centro"><div class="entrada${cj ? " canjeada" : ""}">
+      <div class="e-cuerpo"><small>ENTRADA · VALE POR</small><h2>${d.titulo}</h2>${d.texto ? `<p class="e-texto">${d.texto}</p>` : ""}
+        <div class="e-datos"><span><i>PARA</i>${CONFIG.nombre}</span><span><i>ASIENTO</i>A mi lado</span><span><i>VÁLIDO</i>Siempre</span></div></div>
+      <div class="e-talon"><div class="e-codigo"><div class="barras"></div><span>Canjeable con ${CONFIG.de}</span></div>
+        <button class="canjear">Canjear</button></div>
+      ${cj ? selloHTML(cj) : ""}</div></div>`;
+  }
   // carta con foto de fondo: primero la foto a tarjeta completa con un botón; al tocarlo aparece la carta sobre la foto oscurecida
   if (d.tipo === "carta" && d.fondo && !d.viendo)
     return `<div class="c-centro"><h2>${d.titulo}</h2>
@@ -233,7 +246,7 @@ function fotoLista(img) {
 const tarjeta = $("#tarjeta");
 let diaAbierto = 0;
 function abrir(n, primera, viendo, sinAnim) {
-  const d = { ...DIAS[n - 1], viendo }, tipo = tipoDe(d);
+  const d = { ...DIAS[n - 1], viendo, n }, tipo = tipoDe(d);
   if (viendo && d.video) d.fondo = null; // al reproducir, la tarjeta vuelve a su fondo normal para no repetir la foto
   diaAbierto = n;
   tarjeta.className = "tarjeta t-" + tipo + (d.fondo ? " con-fondo" : "") + (d.fondoArriba ? " fondo-arriba" : "") + (d.holoSuave ? " holo-suave" : "") + (d.textoArriba ? " texto-arriba" : "") + (d.textoChico ? " texto-chico" : "");
@@ -321,6 +334,25 @@ $("#contenido").addEventListener("click", (e) => {
     abrir(diaAbierto, false, true);
     const v = $("#contenido video");
     if (v) v.play().catch(() => {}); // arranca con el mismo toque; si el navegador no deja, queda el botón de play del video
+    return;
+  }
+  const cb = e.target.closest(".canjear");
+  if (cb) {
+    if (!cb.classList.contains("seguro")) { // primer toque: pide confirmar, para que no se canjee por accidente
+      cb.classList.add("seguro");
+      cb.textContent = "¿Segura?";
+      setTimeout(() => { if (cb.isConnected && !cb.closest(".canjeada")) { cb.classList.remove("seguro"); cb.textContent = "Canjear"; } }, 3500);
+      return;
+    }
+    const fecha = new Date().toLocaleDateString("es", { day: "2-digit", month: "short", year: "numeric" }).replace(/\./g, "").toUpperCase();
+    const c = leerCanjeados();
+    c[diaAbierto] = fecha;
+    try { localStorage.setItem(CLAVE_C, JSON.stringify(c)); } catch {}
+    const en = cb.closest(".entrada");
+    en.classList.add("canjeada");
+    en.insertAdjacentHTML("beforeend", selloHTML(fecha));
+    Sonido.sello();
+    if (window.gsap) gsap.from(en.querySelector(".sello"), { scale: 2.6, opacity: 0, duration: 0.32, ease: "power3.in" });
     return;
   }
   const b = e.target.closest(".play");
