@@ -6,17 +6,19 @@ const CONFIG = {
   nombre: "Sophi",         // cómo aparece en el título
   de: "Miguel, tu amorcito", // quién firma los cupones
   anio: 2026,
-  // suena de fondo cuando se abre la carta del último día
-  cancionFinal: { titulo: "Last Christmas", artista: "Wham!", yt: "E8gmARGvPlI" },
+  cancionFinal: "lastchristmas", // suena de fondo cuando se abre la carta del último día
 };
 
 // Canciones: "yt" es el ID del video de YouTube (lo que va después de watch?v=)
+// Opcionales: nota: "texto" (etiqueta en la playlist) y desde: 24 (aparece en la playlist recién ese día)
 const CANCIONES = {
   likecrazy:    { titulo: "Like Crazy",        artista: "Jimin", yt: "nOI67IDlNMQ" },
   houseofcards: { titulo: "House of Cards",    artista: "BTS",   yt: "SCB3ZlRJSIs" },
   wings:        { titulo: "Interlude : Wings", artista: "BTS",   yt: "FeSmZ3HcqXQ" },
   bodytobody:   { titulo: "Body to Body",      artista: "BTS",   yt: "TB56opxPDy8" },
   intothesun:   { titulo: "Into the Sun",      artista: "BTS",   yt: "AT-ICjzbYNM" },
+  snowflower:   { titulo: "Snow Flower",       artista: "V feat. Peakboy", yt: "2nY0spA5UL4", nota: "a pedido de Sophi" },
+  lastchristmas: { titulo: "Last Christmas",   artista: "Wham!", yt: "E8gmARGvPlI", desde: 24 },
 };
 
 // Un elemento por día, en orden (el primero es el 1 de diciembre).

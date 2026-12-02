@@ -135,7 +135,7 @@ if (window.gsap) gsap.from("header > *", { y: 18, opacity: 0, duration: 0.8, sta
 
 // si llega la medianoche con la página abierta, la puerta nueva se desbloquea sola
 setInterval(() => {
-  if (DIAS.map((_, i) => +desbloqueado(i + 1)).join("") !== firma) pintar(false);
+  if (DIAS.map((_, i) => +desbloqueado(i + 1)).join("") !== firma) { pintar(false); pintarLista(); }
 }, 20000);
 
 $("#grid").addEventListener("click", (e) => {
@@ -207,7 +207,7 @@ function abrir(n, primera) {
   const d = DIAS[n - 1], tipo = tipoDe(d);
   tarjeta.className = "tarjeta t-" + tipo + (d.fondo ? " con-fondo" : "");
   tarjeta.style.backgroundImage = d.fondo ? `linear-gradient(180deg,#0b062040 0%,#0b062026 40%,#0b0620f2 80%),url('${d.fondo}')` : "";
-  const fin = tipo === "carta" && CONFIG.cancionFinal;
+  const fin = tipo === "carta" && CANCIONES[CONFIG.cancionFinal];
   $("#contenido").innerHTML =
     `<div class="c-top"><span>DÍA ${dos(n)}</span><i data-lucide="${ICONO[tipo]}"></i></div>${cuerpo(d)}` +
     (fin ? `<button class="chip">♪ ${fin.titulo} · ${fin.artista}</button>`
@@ -275,12 +275,18 @@ tarjeta.addEventListener("pointermove", (e) => {
 })(0);
 
 // ---------- música (reproductor oficial de YouTube) ----------
-const claves = Object.keys(CANCIONES);
-$("#lista").innerHTML = claves
-  .map((k) => `<li><button data-c="${k}">${CANCIONES[k].titulo}<span>${CANCIONES[k].artista}</span></button></li>`)
-  .join("");
-
+// las canciones con "desde" solo aparecen en la playlist a partir de ese día de diciembre
+const clavesVisibles = () => Object.keys(CANCIONES).filter((k) => !CANCIONES[k].desde || desbloqueado(CANCIONES[k].desde));
 let sonandoAhora = null;
+function pintarLista() {
+  $("#lista").innerHTML = clavesVisibles()
+    .map((k) => {
+      const c = CANCIONES[k];
+      return `<li><button data-c="${k}" class="${k === sonandoAhora ? "activa" : ""}"><b>${c.titulo}${c.nota ? `<em>${c.nota}</em>` : ""}</b><span>${c.artista}</span></button></li>`;
+    })
+    .join("");
+}
+pintarLista();
 function sonar(ids, clave, mostrar) {
   $("#player").innerHTML =
     `<iframe src="https://www.youtube.com/embed/${ids[0]}?autoplay=1&loop=1&playsinline=1&playlist=${ids.join(",")}"
@@ -292,13 +298,13 @@ function sonar(ids, clave, mostrar) {
 }
 function tocar(k) {
   // la canción elegida primero y luego el resto, en bucle
-  const i = claves.indexOf(k);
+  const claves = clavesVisibles(), i = Math.max(0, claves.indexOf(k));
   sonar([...claves.slice(i), ...claves.slice(0, i)].map((c) => CANCIONES[c].yt), k, true);
 }
 // canción de fondo de la carta final: empieza sola al abrirla, con el reproductor oculto
 function tocarFinal() {
-  const f = CONFIG.cancionFinal;
-  if (f && sonandoAhora !== "final") sonar([f.yt], "final", false);
+  const k = CONFIG.cancionFinal, f = CANCIONES[k];
+  if (f && sonandoAhora !== k) sonar([f.yt], k, false);
 }
 $("#lista").addEventListener("click", (e) => {
   const b = e.target.closest("button");
@@ -306,7 +312,8 @@ $("#lista").addEventListener("click", (e) => {
 });
 $("#fab").onclick = () => {
   Sonido.toque();
-  if (!$("#player").firstChild) return tocar(claves[0]);
+  pintarLista();
+  if (!$("#player").firstChild) return tocar(clavesVisibles()[0]);
   $("#musica").classList.toggle("oculto");
 };
 iconos();
