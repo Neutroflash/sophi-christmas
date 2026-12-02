@@ -38,7 +38,7 @@ const DIAS = [
   /* 5 */ { tipo: "foto", foto: "fotos/foto2.webp", llenar: true, foco: "50% 55%", texto: "Nuestro primer concierto, y el Chimmy que hizo de mí para que te acompañara cuando me quedé afuera." },
   /* 6 */ { tipo: "cupon", fondo: "fotos/fondo6.jpg", titulo: "Un postre en 7 Sopas", texto: "El que tú elijas." },
   /* 7 */ { tipo: "mensaje", fondo: "fotos/fondo7.webp", textoArriba: true, holoSuave: true, titulo: "Razón #2", texto: "Siempre me motivas en mis peores momentos, me levantas el ánimo cuando me siento mal y me das el amor que necesito siempre." },
-  /* 8 */ { tipo: "cancion", cancion: "houseofcards", texto: "Esta canción me recuerda a cuando estamos solos…" },
+  /* 8 */ { tipo: "cancion", fondo: "fotos/fondo8.jpg", fondoArriba: true, cancion: "houseofcards", texto: "Esta canción me recuerda a cuando estamos solos…" },
   /* 9 */ { tipo: "foto", foto: "fotos/foto3.webp", foco: "40% 50%", texto: "Nuestra primera salida en familia.", credito: "Foto: Valeria" },
   /* 10 */ { tipo: "mensaje", titulo: "Razón #3", texto: "Siempre puedo ser yo contigo. Disfrutamos mucho haciendo cualquier cosa juntos." },
   /* 11 */ { tipo: "cupon", titulo: "Noche de película", texto: "Tú eliges la película y los snacks. Yo no opino." },
