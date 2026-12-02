@@ -59,37 +59,56 @@ h1{font:var(--titulo);font-variation-settings:var(--suave);font-size:clamp(2.6re
 .barra i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--rosa),var(--lila));transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .progreso p{margin-top:8px;font-size:.78rem;color:var(--muted);letter-spacing:.04em}
 
-/* ---------- puertas ---------- */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
-@media(min-width:680px){.grid{grid-template-columns:repeat(6,1fr);gap:15px}}
-.puerta{
-  position:relative;aspect-ratio:3/4;border-radius:16px;border:1px solid var(--linea);cursor:pointer;overflow:hidden;padding:0;
-  background:var(--solido);
+/* ---------- álbum de photocards ---------- */
+.album{position:relative;border-radius:22px;padding:13px 11px 15px 23px;border:1px solid var(--linea);
+  background:linear-gradient(180deg,#130a30,#0b0620);box-shadow:0 26px 60px #000a,inset 0 1px 0 #ffffff14}
+/* agujeros de las anillas del álbum */
+.album::before{content:"";position:absolute;left:7px;top:10%;bottom:10%;width:10px;
+  background:radial-gradient(circle,#04020c 0 3.4px,#4a3a85 3.5px 4.6px,transparent 4.8px) center/10px 25% repeat-y}
+.album-tit{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:2px 3px 11px}
+.album-tit b{color:var(--oro);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(min-width:680px){.album{padding:20px 20px 22px 42px}.album::before{left:15px;width:12px;background-size:12px 25%}.grid{grid-template-columns:repeat(6,1fr);gap:13px}.album-tit{font-size:.64rem;margin-bottom:14px}}
+
+/* cada casilla es una funda de plástico */
+.puerta{position:relative;aspect-ratio:2/3;border-radius:9px;border:1px solid #2a1d55;background:#090419;cursor:pointer;overflow:hidden;padding:0;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s;
-}
-.puerta .mes{font-size:.55rem;letter-spacing:.3em;color:var(--muted);font-weight:500}
-.puerta .num{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,7.2vw,2.4rem);line-height:1;letter-spacing:-.03em}
-.puerta .marca{font-size:.95rem;height:1em;color:var(--muted);display:flex}
-.puerta:hover{transform:translateY(-4px)}
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.puerta::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(118deg,#ffffff24 0%,#ffffff00 26%,#ffffff00 74%,#ffffff10 100%);
+  box-shadow:inset 0 0 0 1px #ffffff10,inset 0 9px 9px -9px #ffffff59}
+.puerta .mes{font-size:.5rem;letter-spacing:.3em;color:var(--muted);font-weight:500}
+.puerta .num{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,6.6vw,2.2rem);line-height:1;letter-spacing:-.03em}
+.puerta .marca{font-size:.85rem;height:1em;color:var(--muted);display:flex}
+.puerta:hover{transform:translateY(-3px)}
 .puerta:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
 
-.puerta.bloqueada{cursor:not-allowed;background:#0a0520;border-color:#1f1442}
-.puerta.bloqueada .num{color:#4a3c78}
-.puerta.bloqueada .mes,.puerta.bloqueada .marca{color:#3d3166}
+/* funda vacía: todavía no llega ese día */
+.puerta.bloqueada{cursor:not-allowed}
+.puerta.bloqueada::after{content:"";position:absolute;inset:6px;border:1px dashed #2c2160;border-radius:5px}
+.puerta.bloqueada .num{color:#40336e}
+.puerta.bloqueada .mes,.puerta.bloqueada .marca{color:#352a5e}
 .puerta.bloqueada:hover{transform:none}
 
-.puerta.disponible{border-color:var(--oro);background:#24134f;box-shadow:0 10px 30px #0009,0 0 22px #e6bf6e38}
+/* sobre sellado esperando a que lo abran */
+.puerta.disponible{border-color:var(--oro);box-shadow:0 8px 24px #0009,0 0 20px #e6bf6e45;
+  background:
+    repeating-linear-gradient(90deg,#0000004d 0 2px,#ffffff14 2px 4px) top/100% 8px no-repeat,
+    repeating-linear-gradient(90deg,#0000004d 0 2px,#ffffff14 2px 4px) bottom/100% 8px no-repeat,
+    linear-gradient(135deg,#2a1466 0%,#5b2fd0 36%,#33198a 52%,#7c4dff 72%,#2a1466 100%)}
 .puerta.disponible .num{background:linear-gradient(180deg,#fff,var(--oro));-webkit-background-clip:text;background-clip:text;color:transparent}
+.puerta.disponible .mes{color:#e9dcff}
 .puerta.disponible .marca{color:var(--oro)}
-.puerta.disponible::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff26 50%,transparent 65%);transform:translateX(-120%);animation:destello 3.2s ease-in-out infinite}
+.puerta.disponible::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff40 50%,transparent 65%);transform:translateX(-120%);animation:destello 3s ease-in-out infinite}
 @keyframes destello{55%,100%{transform:translateX(120%)}}
 
-.puerta.abierta{border-color:#6a48c9;background:var(--morado)}
-.puerta.abierta.con-foto{background:linear-gradient(180deg,#0a052040,#0a0520d9),var(--mini) center/cover;border-color:#6a48c9}
-.puerta.abierta .marca{color:#fff}
-.puerta.con-foto .num,.puerta.con-foto .mes{text-shadow:0 2px 10px #000c;color:#fff}
-.puerta .hoy{position:absolute;top:7px;left:50%;transform:translateX(-50%);font-size:.5rem;letter-spacing:.22em;font-weight:600;color:#2a1650;background:var(--oro);padding:2px 7px;border-radius:99px}
+/* photocard ya coleccionada, dentro de su funda */
+.puerta.abierta{border-color:#5a3fb5;background:var(--morado);align-items:flex-start;justify-content:flex-end;padding:0 0 6px 7px}
+.puerta.abierta.con-foto{background:linear-gradient(180deg,#09041900 50%,#090419d9),var(--mini) center/cover}
+.puerta.abierta .mes{display:none}
+.puerta.abierta .num{font-size:clamp(.82rem,3.4vw,1.05rem);letter-spacing:0;color:#fff;text-shadow:0 1px 6px #000}
+.puerta.abierta .marca{position:absolute;right:7px;bottom:7px;font-size:.72rem;color:#fff;filter:drop-shadow(0 1px 3px #000)}
+.puerta .hoy{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:4;font-size:.46rem;letter-spacing:.2em;font-weight:600;color:#2a1650;background:var(--oro);padding:2px 6px;border-radius:99px}
 .puerta.tiembla{animation:tiembla .45s}
 @keyframes tiembla{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 
@@ -101,7 +120,24 @@ footer{text-align:center;margin-top:34px;font-family:var(--serif);font-style:ita
 #modal.on{display:flex}
 #cerrar{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;cursor:pointer;
   background:var(--solido);border:1px solid var(--linea);font-size:1.25rem;display:grid;place-items:center}
-.marco{perspective:1200px}
+.marco{perspective:1200px;position:relative;z-index:1}
+/* sobre sellado que se rasga la primera vez que se abre un día */
+#sobre{position:absolute;left:50%;top:50%;z-index:2;display:none;cursor:pointer;border:0;padding:0;background:none;color:#fff;
+  width:calc(min(84vw,350px,(100dvh - 110px)*.66)*1.08);aspect-ratio:5/7.8;-webkit-tap-highlight-color:transparent}
+#sobre.on{display:block}
+.sobre-cuerpo,.sobre-tira{position:absolute;left:0;right:0;overflow:hidden;
+  background:linear-gradient(135deg,#24105e 0%,#5b2fd0 34%,#2f1785 50%,#7c4dff 70%,#24105e 100%)}
+.sobre-cuerpo{top:9%;bottom:0;border-radius:3px 3px 16px 16px;box-shadow:0 34px 70px #000c,0 0 50px #7c4dff55,inset 0 0 0 1px #ffffff33;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.sobre-cuerpo::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff38 48%,transparent 62%);transform:translateX(-120%);animation:destello 2.6s ease-in-out infinite}
+.sobre-cuerpo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,#00000059 0 3px,#ffffff1a 3px 6px)}
+.sobre-tira{top:0;height:9.4%;border-radius:12px 12px 0 0;box-shadow:inset 0 0 0 1px #ffffff33;border-bottom:2px dashed #ffffffa6;
+  background:repeating-linear-gradient(90deg,#00000059 0 3px,#ffffff1a 3px 6px),linear-gradient(135deg,#24105e,#5b2fd0 50%,#24105e)}
+.sobre-mini{font-family:var(--mono);font-size:.62rem;letter-spacing:.34em;color:var(--oro)}
+.sobre-dia{font-family:var(--display);font-weight:700;font-size:clamp(3rem,15vw,4.6rem);line-height:.95;letter-spacing:-.04em;text-shadow:0 6px 24px #0009}
+.sobre-dia small{display:block;font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:.4em;color:#e9dcff;margin-bottom:8px}
+.sobre-estrella{font-size:1.5rem;color:var(--oro);display:flex}
+.sobre-pista{font-family:var(--mono);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:#fff;animation:late 1.6s ease-in-out infinite;margin-top:8px}
 .tarjeta{
   --mx:50%;--my:50%;--rx:0deg;--ry:0deg;--holo:.2;--brillo:.5;
   width:min(84vw,350px,calc((100dvh - 110px)*.66));aspect-ratio:5/7.6;border-radius:22px;position:relative;overflow:hidden;
@@ -283,12 +319,24 @@ footer{text-align:center;margin-top:34px;font-family:var(--serif);font-style:ita
     </div>
     <div class="progreso"><div class="barra"><i id="barra"></i></div><p id="progreso"></p></div>
   </header>
-  <div class="grid" id="grid"></div>
+  <section class="album">
+    <div class="album-tit"><span>Álbum de photocards</span><b id="album-cuenta"></b></div>
+    <div class="grid" id="grid"></div>
+  </section>
   <footer>Hecho con todo mi amor, solo para ti</footer>
 </main>
 
 <div id="modal" role="dialog" aria-modal="true">
   <button id="cerrar" aria-label="Cerrar"><i data-lucide="x"></i></button>
+  <button id="sobre" aria-label="Abrir el sobre">
+    <span class="sobre-tira"></span>
+    <span class="sobre-cuerpo">
+      <span class="sobre-mini">PHOTOCARD · EDICIÓN SOPHI</span>
+      <span class="sobre-dia"><small>DÍA</small><span id="sobre-n">01</span></span>
+      <span class="sobre-estrella"><i data-lucide="sparkles"></i></span>
+      <span class="sobre-pista">Toca para abrir</span>
+    </span>
+  </button>
   <div class="marco" id="marco"><div class="tarjeta" id="tarjeta"><div class="contenido" id="contenido"></div></div></div>
 </div>
 
@@ -304,7 +352,7 @@ footer{text-align:center;margin-top:34px;font-family:var(--serif);font-style:ita
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<script src="dias.js?v=42"></script>
-<script src="app.js?v=42"></script>
+<script src="dias.js?v=43"></script>
+<script src="app.js?v=45"></script>
 </body>
 </html>

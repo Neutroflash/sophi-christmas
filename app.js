@@ -56,6 +56,8 @@ const Sonido = (() => {
     },
     bloqueada() { nota(196, 0, 0.14, 0.14, "triangle"); nota(147, 0.11, 0.2, 0.14, "triangle"); },
     cerrar() { soplo(0, 0.28, 1500, 350, 0.05); },
+    sobre() { soplo(0, 0.35, 300, 900, 0.07); nota(1318.5, 0.12, 0.5, 0.05); },
+    rasgar() { soplo(0, 0.32, 3200, 700, 0.14); soplo(0.06, 0.22, 5000, 1800, 0.09); },
     toque() { nota(880, 0, 0.12, 0.06); },
     casita() {
       soplo(0.1, 1.5, 180, 700, 0.07); nota(82, 0.1, 0.5, 0.16);
@@ -85,8 +87,13 @@ const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);
 const PREVIEW = LOCAL && !new URLSearchParams(location.search).has("real"); // en local todo abierto; con ?real se ve como Sophi
 
 $("#titulo").textContent = CONFIG.nombre;
-if (PREVIEW)
-  document.body.insertAdjacentHTML("afterbegin", `<a href="./?real" style="position:fixed;top:0;left:0;right:0;z-index:70;background:#e6bf6e;color:#1b0f40;font:600 .78rem -apple-system,Inter,sans-serif;letter-spacing:.06em;text-align:center;padding:7px 10px;text-decoration:none">MODO PRUEBA: todo desbloqueado, solo en tu computadora. Toca aquí para verlo como Sophi.</a>`);
+if (PREVIEW) {
+  document.body.insertAdjacentHTML("afterbegin", `<div style="position:fixed;top:0;left:0;right:0;z-index:70;background:#e6bf6e;color:#1b0f40;font:600 .74rem Inter,sans-serif;letter-spacing:.04em;text-align:center;padding:7px 10px">
+    MODO PRUEBA: todo desbloqueado, solo en tu computadora ·
+    <a href="./?real" style="color:inherit">ver como Sophi</a> ·
+    <a href="#" id="reiniciar" style="color:inherit">vaciar el álbum (volver a sellar los sobres)</a></div>`);
+  $("#reiniciar").onclick = (e) => { e.preventDefault(); try { localStorage.removeItem("abiertas-prueba"); } catch {} location.reload(); };
+}
 document.title = `Para ${CONFIG.nombre} 💜`;
 
 // ---------- fechas y estado ----------
@@ -127,7 +134,8 @@ function pintar(animar) {
   iconos();
   const hechas = abiertas.filter((n) => n <= DIAS.length && desbloqueado(n)).length;
   $("#barra").style.width = (hechas / DIAS.length) * 100 + "%";
-  $("#progreso").textContent = `${hechas} de ${DIAS.length} puertas abiertas`;
+  $("#progreso").textContent = `Llevas ${hechas} de ${DIAS.length} en tu colección`;
+  $("#album-cuenta").textContent = `${dos(hechas)} / ${DIAS.length}`;
   firma = DIAS.map((_, i) => +desbloqueado(i + 1)).join("");
   if (animar && window.gsap)
     gsap.from(".puerta", { y: 26, opacity: 0, duration: 0.6, stagger: 0.028, ease: "power3.out", clearProps: "transform,opacity" });
@@ -148,8 +156,10 @@ $("#grid").addEventListener("click", (e) => {
     Sonido.bloqueada();
     b.classList.add("tiembla");
     setTimeout(() => b.classList.remove("tiembla"), 450);
-    return aviso(`Esta puerta se abre el ${n} de diciembre`);
+    return aviso(`Esta photocard llega el ${n} de diciembre`);
   }
+  pedirGiro(); // el permiso del sensor de movimiento hay que pedirlo dentro de un toque
+  if (!leerAbiertas().includes(n) && window.gsap) { abrir(n, false, false, true); mostrarSobre(n); return; } // se guarda recién al rasgar el sobre
   const primera = guardarAbierta(n);
   if (!primera) Sonido.reabrir(); else if (n === DIAS.length) Sonido.final(); else Sonido.abrir();
   abrir(n, primera);
@@ -222,7 +232,7 @@ function fotoLista(img) {
 }
 const tarjeta = $("#tarjeta");
 let diaAbierto = 0;
-function abrir(n, primera, viendo) {
+function abrir(n, primera, viendo, sinAnim) {
   const d = { ...DIAS[n - 1], viendo }, tipo = tipoDe(d);
   if (viendo && d.video) d.fondo = null; // al reproducir, la tarjeta vuelve a su fondo normal para no repetir la foto
   diaAbierto = n;
@@ -255,14 +265,50 @@ function abrir(n, primera, viendo) {
     const lado = Math.max(90, Math.min(tarjeta.clientWidth * parseFloat(d.fondoEscala) / 100, tope));
     tarjeta.style.backgroundSize = `100% 100%, ${lado}px auto`;
   }
-  if (window.gsap && !viendo) {
+  giroBase = null; // la inclinación "neutra" es como tenga el celular al abrir la tarjeta
+  if (window.gsap && !viendo && !sinAnim) {
+    gsap.set("#marco", { yPercent: 0 });
     gsap.fromTo("#modal", { opacity: 0 }, { opacity: 1, duration: 0.3 });
     gsap.fromTo("#marco", { rotationY: -160, scale: 0.45, opacity: 0 },
       { rotationY: 0, scale: 1, opacity: 1, duration: 0.95, ease: "back.out(1.3)" });
   }
   if (primera) setTimeout(() => fiesta(n === DIAS.length), 450);
 }
+// ---------- sobre: la primera vez, la photocard sale de un sobre sellado ----------
+let enSobre = false, lineaSobre = null;
+function mostrarSobre(n) {
+  const sobre = $("#sobre");
+  enSobre = true;
+  $("#sobre-n").textContent = dos(n);
+  $(".sobre-pista").style.visibility = "";
+  sobre.classList.add("on");
+  if (lineaSobre) lineaSobre.kill();
+  gsap.set(".sobre-tira", { x: 0, y: 0, rotation: 0, opacity: 1 });
+  gsap.set("#marco", { rotationY: 0, scale: 0.9, yPercent: 0, opacity: 0 }); // la tarjeta espera escondida detrás del sobre
+  gsap.fromTo("#modal", { opacity: 0 }, { opacity: 1, duration: 0.3 });
+  gsap.fromTo(sobre, { xPercent: -50, yPercent: -50, y: 0, scale: 0.5, rotation: -8, opacity: 0 },
+    { scale: 1, rotation: 0, opacity: 1, duration: 0.6, ease: "back.out(1.6)" });
+  Sonido.sobre();
+  sobre.onclick = () => {
+    sobre.onclick = null;
+    $(".sobre-pista").style.visibility = "hidden";
+    guardarAbierta(n); // ya cuenta como coleccionada; si cierra antes de rasgar, el sobre sigue sellado
+    pintar(false);
+    Sonido.rasgar();
+    lineaSobre = gsap.timeline({ onComplete() { sobre.classList.remove("on"); enSobre = false; } })
+      .to(".sobre-tira", { x: 170, y: -70, rotation: 28, opacity: 0, duration: 0.5, ease: "power2.in" })   // se rasga la tira
+      .set("#marco", { opacity: 1 }, 0.3)
+      .to("#marco", { yPercent: -42, duration: 0.7, ease: "power2.out" }, 0.4)                              // la tarjeta asoma por arriba
+      .to(sobre, { y: 280, opacity: 0, duration: 0.55, ease: "power2.in" }, 1.0)                            // el sobre cae
+      .to("#marco", { yPercent: 0, scale: 1, duration: 0.65, ease: "back.out(1.5)" }, 1.15)                 // y la tarjeta queda al centro
+      .call(() => { enSobre = false; if (n === DIAS.length) Sonido.final(); else Sonido.abrir(); fiesta(n === DIAS.length); }, null, 1.3);
+  };
+}
 function cerrar() {
+  if (lineaSobre) { lineaSobre.kill(); lineaSobre = null; }
+  $("#sobre").classList.remove("on");
+  enSobre = false;
+  if (window.gsap) gsap.set("#marco", { yPercent: 0, scale: 1, opacity: 1 });
   if ($("#modal").classList.contains("on")) Sonido.cerrar();
   $("#modal").classList.remove("on");
   $("#contenido").innerHTML = ""; // detiene el video si estaba sonando
@@ -296,8 +342,28 @@ function fiesta(grande) {
   }
 }
 
-// efecto holográfico: sigue al dedo/ratón con suavizado; si nadie la toca, se mueve sola
+// efecto holográfico: sigue al dedo/ratón; en el celular, a la inclinación del teléfono; si no hay nada de eso, se mueve sola
 let tocando = false;
+// --- giroscopio ---
+let giro = null, giroBase = null, giroPedido = false;
+function alGirar(e) {
+  if (e.gamma == null || e.beta == null) return;
+  if (!giroBase) giroBase = { b: e.beta, g: e.gamma };
+  // la posición neutra se va acomodando despacio, por si cambia de postura
+  giroBase.b += (e.beta - giroBase.b) * 0.004;
+  giroBase.g += (e.gamma - giroBase.g) * 0.004;
+  const lim = (v) => Math.min(1, Math.max(0, v));
+  giro = { x: lim(0.5 + (e.gamma - giroBase.g) / 44), y: lim(0.5 + (e.beta - giroBase.b) / 44), t: performance.now() };
+}
+function pedirGiro() {
+  if (giroPedido) return;
+  giroPedido = true;
+  const D = window.DeviceOrientationEvent;
+  if (!D) return;
+  if (typeof D.requestPermission === "function") // iPhone: pide permiso una vez
+    D.requestPermission().then((r) => { if (r === "granted") addEventListener("deviceorientation", alGirar); }).catch(() => {});
+  else addEventListener("deviceorientation", alGirar);
+}
 const obj = { x: 0.5, y: 0.5 }, act = { x: 0.5, y: 0.5 };
 tarjeta.addEventListener("pointermove", (e) => {
   const r = tarjeta.getBoundingClientRect();
@@ -308,10 +374,12 @@ tarjeta.addEventListener("pointermove", (e) => {
 ["pointerleave", "pointerup", "pointercancel"].forEach((ev) => tarjeta.addEventListener(ev, () => (tocando = false)));
 (function mover(t) {
   if ($("#modal").classList.contains("on")) {
-    if (!tocando) { obj.x = 0.5 + 0.36 * Math.sin(t / 1500); obj.y = 0.5 + 0.36 * Math.cos(t / 2100); }
+    if (tocando) { /* manda el dedo o el ratón */ }
+    else if (giro && performance.now() - giro.t < 600) { obj.x = giro.x; obj.y = giro.y; }
+    else { obj.x = 0.5 + 0.36 * Math.sin(t / 1500); obj.y = 0.5 + 0.36 * Math.cos(t / 2100); }
     act.x += (obj.x - act.x) * 0.12;
     act.y += (obj.y - act.y) * 0.12;
-    const fuerza = tarjeta.classList.contains("t-carta") || tarjeta.classList.contains("t-video") ? 10 : 24;
+    const fuerza = enSobre ? 0 : tarjeta.classList.contains("t-carta") || tarjeta.classList.contains("t-video") ? 10 : 24;
     tarjeta.style.setProperty("--mx", act.x * 100 + "%");
     tarjeta.style.setProperty("--my", act.y * 100 + "%");
     tarjeta.style.setProperty("--rx", (0.5 - act.y) * fuerza + "deg");
