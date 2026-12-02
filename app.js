@@ -129,10 +129,10 @@ function pintar(animar) {
   $("#progreso").textContent = `${hechas} de ${DIAS.length} puertas abiertas`;
   firma = DIAS.map((_, i) => +desbloqueado(i + 1)).join("");
   if (animar && window.gsap)
-    gsap.from(".puerta", { y: 26, opacity: 0, duration: 0.6, stagger: 0.028, ease: "power3.out", clearProps: "all" });
+    gsap.from(".puerta", { y: 26, opacity: 0, duration: 0.6, stagger: 0.028, ease: "power3.out", clearProps: "transform,opacity" });
 }
 pintar(true);
-if (window.gsap) gsap.from("header > *", { y: 18, opacity: 0, duration: 0.8, stagger: 0.09, ease: "power3.out", clearProps: "all" });
+if (window.gsap) gsap.from("header > *", { y: 18, opacity: 0, duration: 0.8, stagger: 0.09, ease: "power3.out", clearProps: "transform,opacity" });
 
 // si llega la medianoche con la página abierta, la puerta nueva se desbloquea sola
 setInterval(() => {
